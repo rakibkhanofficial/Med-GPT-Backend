@@ -1,0 +1,115 @@
+medgpt-backend/
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── core/
+│   │   ├── __init__.py
+│   │   ├── config.py
+│   │   ├── security.py
+│   │   ├── database.py
+│   │   ├── storage.py
+│   │   └── exceptions.py
+│   ├── models/
+│   │   ├── __init__.py
+│   │   ├── user.py
+│   │   ├── session.py
+│   │   ├── message.py
+│   │   ├── subscription.py
+│   │   ├── file.py
+│   │   └── feedback.py
+│   ├── schemas/
+│   │   ├── __init__.py
+│   │   ├── auth.py
+│   │   ├── user.py
+│   │   ├── session.py
+│   │   ├── chat.py
+│   │   ├── subscription.py
+│   │   └── file.py
+│   ├── api/
+│   │   ├── __init__.py
+│   │   └── v1/
+│   │       ├── __init__.py
+│   │       └── endpoints/
+│   │           ├── __init__.py
+│   │           ├── auth.py
+│   │           ├── users.py
+│   │           ├── sessions.py
+│   │           ├── chat.py
+│   │           ├── medical.py
+│   │           ├── files.py
+│   │           ├── subscription.py
+│   │           └── admin.py
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── auth_service.py
+│   │   ├── user_service.py
+│   │   ├── session_service.py
+│   │   ├── chat_service.py
+│   │   ├── medical_service.py
+│   │   ├── file_service.py
+│   │   ├── gemini_service.py
+│   │   ├── rag_service.py
+│   │   ├── email_service.py
+│   │   ├── subscription_service.py
+│   │   └── admin_service.py
+│   ├── utils/
+│   │   ├── __init__.py
+│   │   ├── sse.py
+│   │   ├── rate_limit.py
+│   │   └── validators.py
+│   └── workers/
+│       ├── __init__.py
+│       ├── celery_app.py  # ← Celery app initialization
+│       └── tasks.py       # ← Celery tasks
+├── config/                 # ← 📁 NEW: Configuration directory
+│   ├── __init__.py
+│   ├── development/        # Environment-specific configs
+│   │   ├── celery.py
+│   │   ├── gunicorn.py
+│   │   └── logging.conf
+│   ├── production/
+│   │   ├── celery.py
+│   │   ├── gunicorn.py
+│   │   ├── logging.conf
+│   │   └── nginx.conf
+│   ├── staging/
+│   │   ├── celery.py
+│   │   ├── gunicorn.py
+│   │   └── logging.conf
+│   └── base.py             # Base configuration
+├── scripts/                 # 📁 NEW: Utility scripts
+│   ├── __init__.py
+│   ├── init_db.py
+│   ├── create_admin.py
+│   ├── backup_db.py
+│   ├── cleanup.py
+│   └── seed_data.py
+├── logs/                    # 📁 NEW: Log files
+│   ├── app.log
+│   ├── celery.log
+│   ├── access.log
+│   └── error.log
+├── alembic/
+│   └── versions/
+├── migrations/
+├── static/
+├── templates/
+│   ├── email/
+│   │   ├── verification.html
+│   │   ├── password_reset.html
+│   │   ├── welcome.html
+│   │   └── subscription_reminder.html
+│   └── base.html
+├── uploads/                 # File uploads (local storage)
+├── rag_database/            # RAG database files
+├── .env
+├── .env.example
+├── .gitignore
+├── alembic.ini
+├── docker-compose.yml
+├── Dockerfile
+├── requirements.txt
+├── README.md
+├── celery_entrypoint.sh     # ← Celery startup script
+├── gunicorn_entrypoint.sh   # ← Gunicorn startup script
+└── Makefile                 # ← Project automation

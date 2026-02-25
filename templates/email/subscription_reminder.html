@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Subscription Reminder - MedGPT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background-color: #f3f4f6;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px -15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            padding: 32px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "⏰";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 100px;
+            opacity: 0.1;
+            transform: rotate(20deg);
+        }
+        
+        .logo {
+            font-size: 36px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo span {
+            color: #fbbf24;
+        }
+        
+        .reminder-badge {
+            background-color: #fbbf24;
+            color: #1e3a8a;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content {
+            padding: 40px 32px;
+        }
+        
+        .greeting {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 16px;
+        }
+        
+        .plan-box {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            border-radius: 16px;
+            padding: 32px;
+            margin: 24px 0;
+            text-align: center;
+            border: 2px solid #38bdf8;
+        }
+        
+        .plan-name {
+            color: #0369a1;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .plan-title {
+            font-size: 42px;
+            font-weight: 800;
+            color: #0c4a6e;
+            margin-bottom: 16px;
+            text-transform: capitalize;
+        }
+        
+        .expiry-date {
+            background-color: #ffffff;
+            border-radius: 40px;
+            padding: 16px 24px;
+            display: inline-block;
+            margin: 16px 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .expiry-date strong {
+            color: #dc2626;
+            font-size: 20px;
+            margin-left: 8px;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 32px 0;
+        }
+        
+        .countdown-item {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 16px;
+            border-radius: 12px;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .countdown-number {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 12px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+        
+        .price-breakdown {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+        
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .price-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 18px;
+        }
+        
+        .price-label {
+            color: #475569;
+        }
+        
+        .price-value {
+            font-weight: 600;
+        }
+        
+        .benefits-box {
+            background-color: #f0fdf4;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+        
+        .benefits-box h3 {
+            color: #166534;
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+        
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .benefits-list li {
+            color: #166534;
+            padding: 8px 0;
+            padding-left: 28px;
+            position: relative;
+        }
+        
+        .benefits-list li:before {
+            content: "✓";
+            color: #059669;
+            font-weight: 700;
+            position: absolute;
+            left: 0;
+        }
+        
+        .button-container {
+            text-align: center;
+            margin: 32px 0;
+        }
+        
+        .button-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 40px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 18px;
+            box-shadow: 0 8px 15px -3px rgba(37, 99, 235, 0.3);
+            margin: 0 8px;
+        }
+        
+        .button-secondary {
+            display: inline-block;
+            background: #ffffff;
+            color: #1f2937;
+            text-decoration: none;
+            padding: 16px 40px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 18px;
+            border: 2px solid #e5e7eb;
+            margin: 0 8px;
+        }
+        
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 24px 0;
+            padding: 16px;
+            background-color: #f9fafb;
+            border-radius: 40px;
+        }
+        
+        .payment-method {
+            font-size: 24px;
+            opacity: 0.6;
+            filter: grayscale(1);
+        }
+        
+        .faq-box {
+            background-color: #f9fafb;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+        
+        .faq-item {
+            margin-bottom: 16px;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+        
+        .faq-answer {
+            color: #6b7280;
+            font-size: 14px;
+        }
+        
+        .warning-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+        
+        .warning-box p {
+            color: #991b1b;
+            font-size: 14px;
+        }
+        
+        .footer {
+            background-color: #1f2937;
+            padding: 32px 24px;
+            text-align: center;
+        }
+        
+        .footer-text {
+            color: #9ca3af;
+            font-size: 13px;
+        }
+        
+        @media only screen and (max-width: 600px) {
+            .countdown {
+                flex-wrap: wrap;
+            }
+            
+            .button-primary, .button-secondary {
+                display: block;
+                margin: 8px 0;
+            }
+            
+            .plan-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Header -->
+            <div class="header">
+                <div class="logo">Med<span>GPT</span></div>
+                <div class="reminder-badge">⏰ RENEWAL REMINDER</div>
+            </div>
+            
+            <!-- Content -->
+            <div class="content">
+                <h1 class="greeting">Hello {{ name }}! 👋</h1>
+                
+                <p style="font-size: 18px; color: #4b5563; margin-bottom: 16px;">
+                    Your MedGPT <strong>{{ plan }}</strong> plan is expiring soon. Keep enjoying uninterrupted access to all premium features!
+                </p>
+                
+                <!-- Plan Box -->
+                <div class="plan-box">
+                    <div class="plan-name">Current Plan</div>
+                    <div class="plan-title">{{ plan }}</div>
+                    
+                    <div class="expiry-date">
+                        ⏳ Expires on: <strong>{{ expiry_date }}</strong>
+                    </div>
+                    
+                    <!-- Countdown Timer (if within 7 days) -->
+                    <div class="countdown">
+                        <div class="countdown-item">
+                            <div class="countdown-number">{{ days_remaining }}</div>
+                            <div class="countdown-label">Days</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number">{{ hours_remaining }}</div>
+                            <div class="countdown-label">Hours</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number">{{ minutes_remaining }}</div>
+                            <div class="countdown-label">Mins</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Price Breakdown -->
+                <div class="price-breakdown">
+                    <div class="price-row">
+                        <span class="price-label">{{ plan }} Plan - {{ billing_cycle }}</span>
+                        <span class="price-value">৳{{ price }}</span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price-label">Discount ({{ discount_percent }}%)</span>
+                        <span class="price-value" style="color: #059669;">-৳{{ discount_amount }}</span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price-label">VAT ({{ vat_percent }}%)</span>
+                        <span class="price-value">+৳{{ vat_amount }}</span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price-label">Total due</span>
+                        <span class="price-value" style="color: #2563eb;">৳{{ total_amount }}</span>
+                    </div>
+                </div>
+                
+                <!-- Benefits -->
+                <div class="benefits-box">
+                    <h3>✨ Your {{ plan }} benefits include:</h3>
+                    <ul class="benefits-list">
+                        {% if plan == "pro" %}
+                            <li>Unlimited medical image analysis</li>
+                            <li>PDF report analysis</li>
+                            <li>Drug information database access</li>
+                            <li>50MB file uploads</li>
+                            <li>Priority support</li>
+                            <li>Web search integration</li>
+                        {% elif plan == "enterprise" %}
+                            <li>Everything in Pro plan</li>
+                            <li>Custom AI model training</li>
+                            <li>Team collaboration tools</li>
+                            <li>API access</li>
+                            <li>Dedicated account manager</li>
+                            <li>200MB file uploads</li>
+                        {% endif %}
+                    </ul>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="button-container">
+                    <a href="{{ renewal_url }}" class="button-primary">Renew Now</a>
+                    <a href="{{ upgrade_url }}" class="button-secondary">Upgrade Plan</a>
+                </div>
+                
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <span class="payment-method">💳</span>
+                    <span class="payment-method">📱 bKash</span>
+                    <span class="payment-method">🏦 Nagad</span>
+                    <span class="payment-method">💵 Rocket</span>
+                    <span class="payment-method">💳 Visa/Master</span>
+                </div>
+                
+                <!-- FAQ -->
+                <div class="faq-box">
+                    <h3 style="margin-bottom: 16px;">❓ Frequently Asked Questions</h3>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">What happens if I don't renew?</div>
+                        <div class="faq-answer">Your account will be downgraded to the Free plan. You'll lose access to premium features, but your chat history will be preserved.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">Can I change my plan after renewal?</div>
+                        <div class="faq-answer">Yes! You can upgrade or downgrade anytime from your subscription settings.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">Is auto-renewal enabled?</div>
+                        <div class="faq-answer">{{ auto_renew_status }}</div>
+                    </div>
+                </div>
+                
+                <!-- Warning for auto-renewal disabled -->
+                {% if not auto_renew %}
+                <div class="warning-box">
+                    <p><strong>⚠️ Auto-renewal is disabled</strong> - Your subscription will expire on {{ expiry_date }}. Renew now to avoid interruption.</p>
+                </div>
+                {% endif %}
+                
+                <!-- Special Offer -->
+                <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 12px; padding: 20px; margin: 24px 0; text-align: center;">
+                    <p style="color: #92400e; font-weight: 700; margin-bottom: 8px;">🎁 EARLY BIRD OFFER</p>
+                    <p style="color: #78350f;">Renew today and get <strong>20% off</strong> your next billing cycle!</p>
+                    <p style="color: #78350f; font-size: 13px;">Offer valid until {{ offer_expiry }}</p>
+                </div>
+                
+                <p style="color: #6b7280; font-size: 14px; text-align: center; margin-top: 24px;">
+                    Questions? Contact our support team at <a href="mailto:billing@medgpt.com" style="color: #2563eb;">billing@medgpt.com</a>
+                </p>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer">
+                <div class="footer-text">
+                    <p>© 2024 MedGPT. All rights reserved.</p>
+                    <p>This is a subscription reminder for {{ email }}</p>
+                    <p style="margin-top: 16px;">
+                        <a href="{{ frontend_url }}/subscription" style="color: #9ca3af;">Manage Subscription</a> |
+                        <a href="{{ frontend_url }}/billing" style="color: #9ca3af;">Billing History</a> |
+                        <a href="{{ frontend_url }}/cancel" style="color: #9ca3af;">Cancel Subscription</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

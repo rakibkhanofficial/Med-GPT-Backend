@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Welcome to MedGPT - Your AI Medical Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background-color: #f0f9ff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            padding: 40px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "⚕️";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 120px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+        
+        .header::after {
+            content: "🏥";
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            font-size: 140px;
+            opacity: 0.1;
+            transform: rotate(-10deg);
+        }
+        
+        .logo {
+            font-size: 42px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo span {
+            color: #fbbf24;
+        }
+        
+        .welcome-badge {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 16px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .content {
+            padding: 48px 32px;
+        }
+        
+        .greeting {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .highlight {
+            color: #059669;
+            font-weight: 600;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 32px 0;
+        }
+        
+        .feature-item {
+            background-color: #f0fdf4;
+            border-radius: 12px;
+            padding: 20px 16px;
+            text-align: center;
+            border: 1px solid #dcfce7;
+        }
+        
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+        
+        .feature-title {
+            font-weight: 600;
+            color: #166534;
+            margin-bottom: 4px;
+            font-size: 16px;
+        }
+        
+        .feature-desc {
+            color: #4b5563;
+            font-size: 13px;
+        }
+        
+        .get-started {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-radius: 16px;
+            padding: 32px;
+            margin: 32px 0;
+            text-align: center;
+            border: 2px solid #86efac;
+        }
+        
+        .get-started h3 {
+            color: #166534;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 40px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 18px;
+            box-shadow: 0 8px 15px -3px rgba(5, 150, 105, 0.3);
+            transition: all 0.3s ease;
+            margin: 16px 0;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -5px rgba(5, 150, 105, 0.4);
+        }
+        
+        .stats-box {
+            background-color: #f9fafb;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+        
+        .stat-item {
+            flex: 1;
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: #059669;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            color: #6b7280;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+        
+        .tip-box {
+            background-color: #eff6ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 32px 0;
+            border-left: 4px solid #2563eb;
+        }
+        
+        .tip-box p {
+            color: #1e40af;
+            font-size: 15px;
+        }
+        
+        .tip-box strong {
+            color: #1e3a8a;
+        }
+        
+        .social-proof {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+        
+        .testimonial {
+            font-style: italic;
+            color: #4b5563;
+            margin-bottom: 16px;
+            position: relative;
+            padding-left: 24px;
+        }
+        
+        .testimonial::before {
+            content: """;
+            font-size: 40px;
+            color: #9ca3af;
+            position: absolute;
+            left: -10px;
+            top: -10px;
+        }
+        
+        .testimonial-author {
+            color: #374151;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #86efac, transparent);
+            margin: 32px 0;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            padding: 40px 24px;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            margin-bottom: 24px;
+        }
+        
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 14px;
+            margin: 0 12px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #86efac;
+        }
+        
+        .social-links {
+            margin-bottom: 24px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            margin: 0 8px;
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 20px;
+        }
+        
+        .footer-text {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        @media only screen and (max-width: 600px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-box {
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .greeting {
+                font-size: 28px;
+            }
+            
+            .content {
+                padding: 32px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Header -->
+            <div class="header">
+                <div class="logo">Med<span>GPT</span></div>
+                <div class="welcome-badge">🎉 Welcome to the future of healthcare!</div>
+            </div>
+            
+            <!-- Content -->
+            <div class="content">
+                <h1 class="greeting">Welcome aboard, {{ name }}! 👋</h1>
+                
+                <p style="font-size: 18px; color: #4b5563; margin-bottom: 24px;">
+                    We're thrilled to have you join the <span class="highlight">MedGPT</span> community. Your AI-powered medical assistant is now ready to help you.
+                </p>
+                
+                <!-- Features Grid -->
+                <h2 style="font-size: 22px; margin-bottom: 20px; color: #1f2937;">✨ What you can do with MedGPT:</h2>
+                
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🖼️</div>
+                        <div class="feature-title">Image Analysis</div>
+                        <div class="feature-desc">Analyze X-rays, MRIs, CT scans</div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">📄</div>
+                        <div class="feature-title">Report Analysis</div>
+                        <div class="feature-desc">Understand medical reports</div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">💊</div>
+                        <div class="feature-title">Drug Information</div>
+                        <div class="feature-desc">Get medicine details & interactions</div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">🏥</div>
+                        <div class="feature-title">Doctor Finder</div>
+                        <div class="feature-desc">Find specialists near you</div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">📋</div>
+                        <div class="feature-title">Prescription Mgmt</div>
+                        <div class="feature-desc">Organize your medications</div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">🔬</div>
+                        <div class="feature-title">Case Studies</div>
+                        <div class="feature-desc">Learn from medical cases</div>
+                    </div>
+                </div>
+                
+                <!-- Stats -->
+                <div class="stats-box">
+                    <div class="stat-item">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Happy Users</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Analyses</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfaction</div>
+                    </div>
+                </div>
+                
+                <!-- Get Started -->
+                <div class="get-started">
+                    <h3>🚀 Ready to start?</h3>
+                    <p style="color: #166534; margin-bottom: 20px;">Begin your first medical consultation now!</p>
+                    <a href="{{ dashboard_url }}" class="button">Go to Dashboard</a>
+                    <p style="color: #6b7280; font-size: 14px; margin-top: 16px;">No credit card required • Free plan included</p>
+                </div>
+                
+                <!-- Pro Tip -->
+                <div class="tip-box">
+                    <p><strong>💡 Pro Tip:</strong> Start with uploading a medical report or image to see the full power of MedGPT. Our AI will analyze it and provide detailed insights instantly!</p>
+                </div>
+                
+                <!-- Social Proof -->
+                <div class="social-proof">
+                    <div class="testimonial">
+                        "MedGPT has revolutionized how I understand my medical reports. It's like having a doctor in my pocket!"
+                    </div>
+                    <div class="testimonial-author">— Dr. Sarah Rahman, Cardiologist</div>
+                    
+                    <div style="margin-top: 20px;">
+                        <span style="color: #fbbf24; font-size: 18px;">★★★★★</span>
+                        <span style="color: #6b7280; margin-left: 8px;">Trusted by healthcare professionals</span>
+                    </div>
+                </div>
+                
+                <!-- Divider -->
+                <div class="divider"></div>
+                
+                <!-- Next Steps -->
+                <h3 style="color: #1f2937; margin-bottom: 16px;">📌 Next steps:</h3>
+                <ul style="color: #4b5563; padding-left: 20px;">
+                    <li style="margin-bottom: 8px;">✓ Complete your profile for personalized insights</li>
+                    <li style="margin-bottom: 8px;">✓ Explore our <a href="{{ frontend_url }}/features" style="color: #059669;">features</a> and see what's possible</li>
+                    <li style="margin-bottom: 8px;">✓ Check out our <a href="{{ frontend_url }}/guides" style="color: #059669;">getting started guide</a></li>
+                    <li style="margin-bottom: 8px;">✓ Follow us on social media for health tips</li>
+                </ul>
+                
+                <p style="color: #6b7280; font-size: 15px; margin-top: 24px;">
+                    Have questions? We're here to help! Reach out to our support team anytime.
+                </p>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer">
+                <div class="footer-logo">MedGPT</div>
+                
+                <div class="footer-links">
+                    <a href="{{ frontend_url }}">Home</a>
+                    <a href="{{ frontend_url }}/features">Features</a>
+                    <a href="{{ frontend_url }}/pricing">Pricing</a>
+                    <a href="{{ frontend_url }}/about">About</a>
+                    <a href="{{ frontend_url }}/contact">Contact</a>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">🐦</a>
+                    <a href="#">📷</a>
+                    <a href="#">💼</a>
+                    <a href="#">🎥</a>
+                </div>
+                
+                <div class="footer-text">
+                    <p>© 2024 MedGPT. All rights reserved.</p>
+                    <p>This email was sent to <strong>{{ email }}</strong></p>
+                    <p>123 Healthcare Avenue, Dhaka, Bangladesh</p>
+                    <p style="margin-top: 16px;">
+                        <a href="{{ frontend_url }}/privacy" style="color: #86efac;">Privacy Policy</a> |
+                        <a href="{{ frontend_url }}/terms" style="color: #86efac;">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
