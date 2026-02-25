@@ -1,6 +1,5 @@
 """
 API routes module
 """
-from app.api import v1
-
-__all__ = ["v1"]
+# Just make it a package
+__all__ = []

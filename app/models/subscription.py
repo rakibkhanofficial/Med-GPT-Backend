@@ -70,7 +70,7 @@ class Invoice(Base):
     paid_at = Column(DateTime, nullable=True)
     
     # Metadata
-    metadata = Column(JSON, default={})
+    invoice_metadata = Column(JSON)
     
     # Timestamps
     created_at = Column(DateTime, default=datetime.utcnow)

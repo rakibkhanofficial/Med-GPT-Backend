@@ -10,7 +10,7 @@ from app.services.file_service import FileService
 from app.services.gemini_service import GeminiService
 from app.services.rag_service import RAGService
 from app.services.email_service import EmailService
-from app.services.subscription_service import SubscriptionService
+from app.services.subscription_service import SubscriptionService  # Add this
 from app.services.admin_service import AdminService
 
 __all__ = [
@@ -23,6 +23,6 @@ __all__ = [
     "GeminiService",
     "RAGService",
     "EmailService",
-    "SubscriptionService",
+    "SubscriptionService",  # Add this
     "AdminService"
 ]

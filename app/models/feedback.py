@@ -22,7 +22,7 @@ class Feedback(Base):
     
     # Metadata
     tags = Column(JSON, default=[])
-    metadata = Column(JSON, default={})
+    feedback_metadata = Column(JSON)
     
     # Status
     is_processed = Column(Boolean, default=False)

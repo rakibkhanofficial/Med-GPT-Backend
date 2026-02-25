@@ -1,11 +1,7 @@
 """
 API v1 endpoints
 """
-from app.api.v1.endpoints import (
-    auth, users, sessions, chat, medical, files, subscription, admin
-)
+# Don't import endpoints here to avoid circular imports
+# Just make it a package
 
-__all__ = [
-    "auth", "users", "sessions", "chat",
-    "medical", "files", "subscription", "admin"
-]
+__all__ = []

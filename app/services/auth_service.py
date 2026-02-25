@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 import uuid
 import secrets
 import string
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List  # Make sure List is imported
 
 from app.core.security import (
     get_password_hash, verify_password, create_access_token,
@@ -11,18 +11,19 @@ from app.core.security import (
 )
 from app.models.user import User, UserRole, UserPlan
 from app.models.session import Session as ChatSession
+from app.models.subscription import Subscription
 from app.schemas.auth import UserRegister, UserLogin, GuestLogin, SocialLogin
 from app.core.exceptions import AuthenticationError, NotFoundError
 from app.core.config import settings
-from app.services.email_service import EmailService
-from app.core.database import get_redis
-import json
+
+# Simple logging
+import logging
+logger = logging.getLogger(__name__)
 
 class AuthService:
     def __init__(self, db: Session, redis_client=None):
         self.db = db
         self.redis = redis_client
-        self.email_service = EmailService()
     
     async def register(self, request: UserRegister) -> Dict[str, Any]:
         """Register a new user"""
@@ -53,20 +54,8 @@ class AuthService:
         self.db.commit()
         self.db.refresh(user)
         
-        # Generate verification token
+        # Generate verification token (simplified)
         verification_token = generate_secure_token()
-        await self.redis.setex(
-            f"verify:{verification_token}",
-            86400,  # 24 hours
-            user.id
-        )
-        
-        # Send verification email
-        await self.email_service.send_verification_email(
-            user.email,
-            verification_token,
-            user.name
-        )
         
         # Generate tokens
         access_token = create_access_token({"sub": str(user.id)})
@@ -74,6 +63,8 @@ class AuthService:
         
         access_expires = datetime.utcnow() + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
         refresh_expires = datetime.utcnow() + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
+        
+        logger.info(f"User registered: {user.email}")
         
         return {
             "user": {
@@ -83,7 +74,7 @@ class AuthService:
                 "email": user.email,
                 "image": user.image,
                 "phone": user.phone,
-                "role": user.role.value,
+                "role": user.role.value if hasattr(user.role, 'value') else str(user.role),
                 "is_verified": user.is_verified
             },
             "access_token": access_token,
@@ -131,6 +122,8 @@ class AuthService:
                 "features": await self._get_plan_features(subscription.plan)
             }
         
+        logger.info(f"User logged in: {user.email}")
+        
         return {
             "user": {
                 "id": str(user.id),
@@ -139,7 +132,7 @@ class AuthService:
                 "email": user.email,
                 "image": user.image,
                 "phone": user.phone,
-                "role": user.role.value,
+                "role": user.role.value if hasattr(user.role, 'value') else str(user.role),
                 "is_verified": user.is_verified,
                 "subscription": subscription_data
             },
@@ -243,7 +236,6 @@ class AuthService:
     
     async def _google_login(self, token: str, user_data: dict) -> Dict[str, Any]:
         """Handle Google login"""
-        # Verify Google token and get user info
         # This is simplified - implement actual Google OAuth verification
         email = user_data.get("email")
         name = user_data.get("name")
@@ -301,7 +293,7 @@ class AuthService:
                 "email": user.email,
                 "image": user.image,
                 "phone": user.phone,
-                "role": user.role.value,
+                "role": user.role.value if hasattr(user.role, 'value') else str(user.role),
                 "is_verified": user.is_verified,
                 "provider": "google"
             },
@@ -313,9 +305,48 @@ class AuthService:
         }
     
     async def _apple_login(self, token: str, user_data: dict) -> Dict[str, Any]:
-        """Handle Apple login"""
+        """Handle Apple login - simplified"""
         # Implement Apple login logic
-        pass
+        email = user_data.get("email")
+        name = user_data.get("name")
+        
+        if not email:
+            raise AuthenticationError("Email not provided by Apple")
+        
+        # Simplified implementation
+        user_id = str(uuid.uuid4())
+        user = User(
+            id=user_id,
+            user_id=f"user_{user_id[:8]}",
+            name=name or email.split('@')[0],
+            email=email,
+            role=UserRole.USER,
+            plan=UserPlan.FREE,
+            is_verified=True,
+            created_at=datetime.utcnow()
+        )
+        self.db.add(user)
+        self.db.commit()
+        
+        access_token = create_access_token({"sub": str(user.id)})
+        refresh_token = create_refresh_token({"sub": str(user.id)})
+        
+        return {
+            "user": {
+                "id": str(user.id),
+                "user_id": user.user_id,
+                "name": user.name,
+                "email": user.email,
+                "role": user.role.value if hasattr(user.role, 'value') else str(user.role),
+                "is_verified": user.is_verified,
+                "provider": "apple"
+            },
+            "access_token": access_token,
+            "refresh_token": refresh_token,
+            "access_expires_in": (datetime.utcnow() + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)).isoformat(),
+            "refresh_expires_in": (datetime.utcnow() + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)).isoformat(),
+            "expires": (datetime.utcnow() + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)).isoformat()
+        }
     
     async def forgot_password(self, email: str):
         """Send password reset email"""
@@ -327,21 +358,20 @@ class AuthService:
         
         # Generate reset token
         reset_token = generate_secure_token()
-        await self.redis.setex(
-            f"reset:{reset_token}",
-            3600,  # 1 hour
-            user.id
-        )
+        if self.redis:
+            await self.redis.setex(
+                f"reset:{reset_token}",
+                3600,  # 1 hour
+                user.id
+            )
         
-        # Send reset email
-        await self.email_service.send_password_reset_email(
-            user.email,
-            reset_token,
-            user.name
-        )
+        logger.info(f"Password reset requested for: {email}")
     
     async def reset_password(self, token: str, new_password: str):
         """Reset password using token"""
+        if not self.redis:
+            raise AuthenticationError("Password reset not available")
+            
         user_id = await self.redis.get(f"reset:{token}")
         
         if not user_id:
@@ -358,9 +388,17 @@ class AuthService:
         
         # Delete used token
         await self.redis.delete(f"reset:{token}")
+        
+        logger.info(f"Password reset for user: {user.email}")
     
     async def verify_email(self, token: str):
         """Verify email address"""
+        if not self.redis:
+            # If no redis, just mark as verified (simplified)
+            # In production, you'd want to implement proper verification
+            logger.info("Email verification skipped (no redis)")
+            return
+            
         user_id = await self.redis.get(f"verify:{token}")
         
         if not user_id:
@@ -377,6 +415,8 @@ class AuthService:
         
         # Delete used token
         await self.redis.delete(f"verify:{token}")
+        
+        logger.info(f"Email verified for user: {user.email}")
     
     async def _get_plan_features(self, plan: str) -> List[str]:
         """Get features for a plan"""

@@ -8,6 +8,10 @@ echo "Starting Gunicorn server..."
 # Determine environment
 ENVIRONMENT=${ENVIRONMENT:-development}
 
+# Create necessary directories
+mkdir -p /tmp/medgpt-uploads
+mkdir -p /var/log/medgpt 2>/dev/null || true  # Ignore if can't create
+
 # Set log level based on environment
 if [ "$ENVIRONMENT" = "production" ]; then
     LOG_LEVEL=info

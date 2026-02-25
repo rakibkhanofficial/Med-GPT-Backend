@@ -3,7 +3,620 @@
     "Medicine Name": "Napa Extra",
     "Brand Name": "Napa",
     "Generic": "Paracetamol 500mg + Caffeine 65mg",
-    "Company Name": "Beximco Pharma",
-    "Current Price": "50"
+    "Company Name": "Beximco Pharmaceuticals Ltd",
+    "Quantity": "500 tablets",
+    "Previous Price": "550",
+    "Current Price": "525",
+    "Type": "Tablet",
+    "Ingredient": "Paracetamol, Caffeine",
+    "Stamina": "Analgesic, Antipyretic",
+    "Major Points": "For fever, headache, and mild to moderate pain",
+    "Overviews List": [
+      {
+        "Indications": "Fever, Headache, Migraine, Toothache, Muscular pain, Menstrual pain"
+      },
+      {
+        "Dosage": "Adults: 1-2 tablets every 4-6 hours. Maximum 8 tablets in 24 hours."
+      },
+      {
+        "Contraindications": "Severe hepatic impairment, hypersensitivity to paracetamol"
+      }
+    ],
+    "Safety Advices": [
+      {
+        "Pregnancy": "Consult doctor - Generally considered safe but use only if clearly needed"
+      },
+      {
+        "Lactation": "Safe - Excreted in breast milk in small amounts"
+      },
+      {
+        "Alcohol": "Avoid - May increase risk of liver damage"
+      },
+      {
+        "Driving": "Safe - Does not affect ability to drive"
+      },
+      {
+        "Kidney": "Caution - Adjust dose in severe renal impairment"
+      },
+      {
+        "Liver": "Caution - Avoid in severe hepatic impairment"
+      }
+    ],
+    "Quick Tips": [
+      {
+        "Heading": "Administration",
+        "List": [
+          "Take with or without food",
+          "Do not exceed recommended dose",
+          "Avoid alcohol while taking this medication"
+        ]
+      },
+      {
+        "Heading": "Storage",
+        "List": [
+          "Store below 30°C",
+          "Protect from light and moisture",
+          "Keep out of reach of children"
+        ]
+      }
+    ]
+  },
+  {
+    "Medicine Name": "Seclo 20mg",
+    "Brand Name": "Seclo",
+    "Generic": "Omeprazole 20mg",
+    "Company Name": "Square Pharmaceuticals Ltd",
+    "Quantity": "100 capsules",
+    "Previous Price": "350",
+    "Current Price": "320",
+    "Type": "Capsule",
+    "Ingredient": "Omeprazole",
+    "Stamina": "Proton Pump Inhibitor",
+    "Major Points": "For acid-related disorders including GERD, gastric ulcers, and Zollinger-Ellison syndrome",
+    "Overviews List": [
+      {
+        "Indications": "Gastroesophageal reflux disease (GERD), Gastric and duodenal ulcers, Zollinger-Ellison syndrome, Erosive esophagitis"
+      },
+      {
+        "Dosage": "Adults: 20mg once daily for 4-8 weeks. For maintenance: 10-20mg daily."
+      },
+      {
+        "Contraindications": "Hypersensitivity to omeprazole, concomitant use with rilpivirine"
+      }
+    ],
+    "Safety Advices": [
+      {
+        "Pregnancy": "Consult doctor - Limited data available"
+      },
+      {
+        "Lactation": "Consult doctor - Excreted in breast milk"
+      },
+      {
+        "Alcohol": "Limited data - May increase risk of gastric irritation"
+      },
+      {
+        "Driving": "Safe - No known effects"
+      },
+      {
+        "Kidney": "Safe - No dose adjustment needed"
+      },
+      {
+        "Liver": "Caution - Dose adjustment may be needed in severe impairment"
+      }
+    ],
+    "Quick Tips": [
+      {
+        "Heading": "Administration",
+        "List": [
+          "Take before meals, preferably in the morning",
+          "Swallow capsule whole, do not crush or chew",
+          "For patients with difficulty swallowing, capsule can be opened and mixed with applesauce"
+        ]
+      },
+      {
+        "Heading": "Duration",
+        "List": [
+          "Complete full course as prescribed",
+          "May take 1-4 days for full effect",
+          "Long-term use requires periodic evaluation"
+        ]
+      }
+    ]
+  },
+  {
+    "Medicine Name": "Monas 10mg",
+    "Brand Name": "Monas",
+    "Generic": "Montelukast 10mg",
+    "Company Name": "Healthcare Pharmaceuticals Ltd",
+    "Quantity": "30 tablets",
+    "Previous Price": "250",
+    "Current Price": "230",
+    "Type": "Tablet",
+    "Ingredient": "Montelukast",
+    "Stamina": "Leukotriene Receptor Antagonist",
+    "Major Points": "For prophylaxis and chronic treatment of asthma and relief of symptoms of allergic rhinitis",
+    "Overviews List": [
+      {
+        "Indications": "Prophylaxis and chronic treatment of asthma, Allergic rhinitis (seasonal and perennial), Exercise-induced bronchoconstriction"
+      },
+      {
+        "Dosage": "Adults and adolescents 15 years and older: 10mg once daily in the evening"
+      },
+      {
+        "Contraindications": "Hypersensitivity to montelukast"
+      }
+    ],
+    "Safety Advices": [
+      {
+        "Pregnancy": "Consult doctor - Limited data available"
+      },
+      {
+        "Lactation": "Consult doctor - Excreted in breast milk"
+      },
+      {
+        "Alcohol": "Safe - No known interactions"
+      },
+      {
+        "Driving": "Safe - No known effects"
+      },
+      {
+        "Kidney": "Safe - No dose adjustment needed"
+      },
+      {
+        "Liver": "Caution - Use with caution in moderate to severe impairment"
+      }
+    ],
+    "Quick Tips": [
+      {
+        "Heading": "Administration",
+        "List": [
+          "Take once daily in the evening",
+          "Can be taken with or without food",
+          "For asthma, continue even during symptom-free periods"
+        ]
+      },
+      {
+        "Heading": "Important Notes",
+        "List": [
+          "Not for acute asthma attacks",
+          "May take several weeks for full effect",
+          "Monitor for neuropsychiatric events"
+        ]
+      }
+    ]
+  },
+  {
+    "Medicine Name": "Fexo 120mg",
+    "Brand Name": "Fexo",
+    "Generic": "Fexofenadine 120mg",
+    "Company Name": "ACI Limited",
+    "Quantity": "50 tablets",
+    "Previous Price": "200",
+    "Current Price": "180",
+    "Type": "Tablet",
+    "Ingredient": "Fexofenadine",
+    "Stamina": "Antihistamine",
+    "Major Points": "For relief of symptoms associated with seasonal allergic rhinitis and chronic idiopathic urticaria",
+    "Overviews List": [
+      {
+        "Indications": "Seasonal allergic rhinitis, Chronic idiopathic urticaria"
+      },
+      {
+        "Dosage": "Adults and children 12 years and older: 120mg or 180mg once daily"
+      },
+      {
+        "Contraindications": "Hypersensitivity to fexofenadine"
+      }
+    ],
+    "Safety Advices": [
+      {
+        "Pregnancy": "Consult doctor - Limited data available"
+      },
+      {
+        "Lactation": "Consult doctor - Excreted in breast milk"
+      },
+      {
+        "Alcohol": "Caution - May increase drowsiness"
+      },
+      {
+        "Driving": "Safe - Non-sedating antihistamine"
+      },
+      {
+        "Kidney": "Caution - Dose adjustment needed in severe impairment"
+      },
+      {
+        "Liver": "Safe - No dose adjustment needed"
+      }
+    ],
+    "Quick Tips": [
+      {
+        "Heading": "Administration",
+        "List": [
+          "Take with water",
+          "Avoid taking with fruit juices (may decrease absorption)",
+          "Can be taken with or without food"
+        ]
+      },
+      {
+        "Heading": "Storage",
+        "List": [
+          "Store at room temperature",
+          "Protect from moisture",
+          "Keep in original container"
+        ]
+      }
+    ]
+  },
+  {
+    "Medicine Name": "Ciprocin 500mg",
+    "Brand Name": "Ciprocin",
+    "Generic": "Ciprofloxacin 500mg",
+    "Company Name": "Incepta Pharmaceuticals Ltd",
+    "Quantity": "20 tablets",
+    "Previous Price": "300",
+    "Current Price": "280",
+    "Type": "Tablet",
+    "Ingredient": "Ciprofloxacin",
+    "Stamina": "Fluoroquinolone Antibiotic",
+    "Major Points": "For treatment of bacterial infections including urinary tract infections, respiratory tract infections, and skin infections",
+    "Overviews List": [
+      {
+        "Indications": "UTI, Respiratory tract infections, Skin and soft tissue infections, Bone and joint infections, GI infections"
+      },
+      {
+        "Dosage": "250-750mg twice daily for 7-14 days depending on infection severity"
+      },
+      {
+        "Contraindications": "Hypersensitivity to quinolones, concomitant use with tizanidine"
+      }
+    ],
+    "Safety Advices": [
+      {
+        "Pregnancy": "Avoid - Risk of arthropathy in animal studies"
+      },
+      {
+        "Lactation": "Avoid - Excreted in breast milk"
+      },
+      {
+        "Alcohol": "Avoid - May increase risk of hepatotoxicity"
+      },
+      {
+        "Driving": "Caution - May cause dizziness or drowsiness"
+      },
+      {
+        "Kidney": "Caution - Dose adjustment needed in renal impairment"
+      },
+      {
+        "Liver": "Caution - Monitor liver function"
+      }
+    ],
+    "Quick Tips": [
+      {
+        "Heading": "Administration",
+        "List": [
+          "Take with plenty of water",
+          "Avoid taking with dairy products, antacids, or iron supplements",
+          "Take at evenly spaced intervals"
+        ]
+      },
+      {
+        "Heading": "Important Warnings",
+        "List": [
+          "Complete full course as prescribed",
+          "Avoid excessive sun exposure",
+          "Report tendon pain immediately"
+        ]
+      }
+    ]
+  },
+  {
+    "Medicine Name": "Metformin 500mg",
+    "Brand Name": "Metform",
+    "Generic": "Metformin Hydrochloride 500mg",
+    "Company Name": "Aristopharma Ltd",
+    "Quantity": "100 tablets",
+    "Previous Price": "150",
+    "Current Price": "140",
+    "Type": "Tablet",
+    "Ingredient": "Metformin",
+    "Stamina": "Biguanide Antidiabetic",
+    "Major Points": "First-line treatment for type 2 diabetes mellitus",
+    "Overviews List": [
+      {
+        "Indications": "Type 2 diabetes mellitus, Prevention of type 2 diabetes in high-risk patients, PCOS (off-label)"
+      },
+      {
+        "Dosage": "Initially 500mg once or twice daily, increased gradually to maximum 2000mg daily"
+      },
+      {
+        "Contraindications": "Severe renal impairment, acute metabolic acidosis, severe infection"
+      }
+    ],
+    "Safety Advices": [
+      {
+        "Pregnancy": "Consult doctor - Generally considered safe"
+      },
+      {
+        "Lactation": "Consult doctor - Excreted in breast milk in small amounts"
+      },
+      {
+        "Alcohol": "Avoid - Increased risk of lactic acidosis"
+      },
+      {
+        "Driving": "Safe - May rarely cause dizziness"
+      },
+      {
+        "Kidney": "Caution - Contraindicated in severe impairment"
+      },
+      {
+        "Liver": "Caution - Avoid in severe hepatic impairment"
+      }
+    ],
+    "Quick Tips": [
+      {
+        "Heading": "Administration",
+        "List": [
+          "Take with meals to reduce GI side effects",
+          "Extended-release tablets should be swallowed whole",
+          "Monitor blood glucose regularly"
+        ]
+      },
+      {
+        "Heading": "Side Effects Management",
+        "List": [
+          "Take with food to minimize GI symptoms",
+          "Start with low dose and increase gradually",
+          "Report persistent diarrhea or weight loss"
+        ]
+      }
+    ]
+  },
+  {
+    "Medicine Name": "Amlodipine 5mg",
+    "Brand Name": "Amdocal",
+    "Generic": "Amlodipine 5mg",
+    "Company Name": "Opsonin Pharma Ltd",
+    "Quantity": "50 tablets",
+    "Previous Price": "120",
+    "Current Price": "110",
+    "Type": "Tablet",
+    "Ingredient": "Amlodipine",
+    "Stamina": "Calcium Channel Blocker",
+    "Major Points": "For hypertension and chronic stable angina",
+    "Overviews List": [
+      {
+        "Indications": "Hypertension, Chronic stable angina, Vasospastic angina"
+      },
+      {
+        "Dosage": "Initially 5mg once daily, maximum 10mg daily"
+      },
+      {
+        "Contraindications": "Severe hypotension, cardiogenic shock"
+      }
+    ],
+    "Safety Advices": [
+      {
+        "Pregnancy": "Consult doctor - Limited data available"
+      },
+      {
+        "Lactation": "Consult doctor - Excreted in breast milk"
+      },
+      {
+        "Alcohol": "Caution - May increase hypotensive effect"
+      },
+      {
+        "Driving": "Caution - May cause dizziness"
+      },
+      {
+        "Kidney": "Safe - No dose adjustment needed"
+      },
+      {
+        "Liver": "Caution - Dose adjustment may be needed"
+      }
+    ],
+    "Quick Tips": [
+      {
+        "Heading": "Administration",
+        "List": [
+          "Take at the same time each day",
+          "Can be taken with or without food",
+          "Do not stop suddenly without consulting doctor"
+        ]
+      },
+      {
+        "Heading": "Monitoring",
+        "List": [
+          "Monitor blood pressure regularly",
+          "Report persistent ankle swelling",
+          "Check heart rate periodically"
+        ]
+      }
+    ]
+  },
+  {
+    "Medicine Name": "Losartan 50mg",
+    "Brand Name": "Losar",
+    "Generic": "Losartan Potassium 50mg",
+    "Company Name": "Renata Limited",
+    "Quantity": "30 tablets",
+    "Previous Price": "180",
+    "Current Price": "160",
+    "Type": "Tablet",
+    "Ingredient": "Losartan",
+    "Stamina": "Angiotensin II Receptor Blocker",
+    "Major Points": "For hypertension and diabetic nephropathy",
+    "Overviews List": [
+      {
+        "Indications": "Hypertension, Diabetic nephropathy in type 2 diabetes, Stroke prevention"
+      },
+      {
+        "Dosage": "50mg once daily, may be increased to 100mg daily"
+      },
+      {
+        "Contraindications": "Pregnancy, hypersensitivity to ARBs"
+      }
+    ],
+    "Safety Advices": [
+      {
+        "Pregnancy": "Avoid - Contraindicated in 2nd and 3rd trimesters"
+      },
+      {
+        "Lactation": "Consult doctor - Excreted in breast milk"
+      },
+      {
+        "Alcohol": "Caution - May increase hypotensive effect"
+      },
+      {
+        "Driving": "Safe - No known effects"
+      },
+      {
+        "Kidney": "Caution - Monitor renal function"
+      },
+      {
+        "Liver": "Caution - Dose adjustment in severe impairment"
+      }
+    ],
+    "Quick Tips": [
+      {
+        "Heading": "Administration",
+        "List": [
+          "Take with or without food",
+          "Maintain adequate hydration",
+          "Avoid potassium supplements unless prescribed"
+        ]
+      },
+      {
+        "Heading": "Monitoring",
+        "List": [
+          "Check blood pressure regularly",
+          "Monitor potassium levels",
+          "Assess renal function periodically"
+        ]
+      }
+    ]
+  },
+  {
+    "Medicine Name": "Atorvastatin 10mg",
+    "Brand Name": "Atorva",
+    "Generic": "Atorvastatin 10mg",
+    "Company Name": "Beximco Pharmaceuticals Ltd",
+    "Quantity": "30 tablets",
+    "Previous Price": "200",
+    "Current Price": "180",
+    "Type": "Tablet",
+    "Ingredient": "Atorvastatin",
+    "Stamina": "HMG-CoA Reductase Inhibitor",
+    "Major Points": "For hyperlipidemia and prevention of cardiovascular events",
+    "Overviews List": [
+      {
+        "Indications": "Primary hypercholesterolemia, Mixed dyslipidemia, Prevention of cardiovascular events"
+      },
+      {
+        "Dosage": "10-80mg once daily"
+      },
+      {
+        "Contraindications": "Active liver disease, pregnancy, lactation"
+      }
+    ],
+    "Safety Advices": [
+      {
+        "Pregnancy": "Avoid - Contraindicated"
+      },
+      {
+        "Lactation": "Avoid - Contraindicated"
+      },
+      {
+        "Alcohol": "Caution - May increase hepatotoxicity risk"
+      },
+      {
+        "Driving": "Safe - No known effects"
+      },
+      {
+        "Kidney": "Safe - No dose adjustment needed"
+      },
+      {
+        "Liver": "Caution - Monitor LFTs"
+      }
+    ],
+    "Quick Tips": [
+      {
+        "Heading": "Administration",
+        "List": [
+          "Take at the same time daily, preferably in evening",
+          "Can be taken with or without food",
+          "Avoid grapefruit juice"
+        ]
+      },
+      {
+        "Heading": "Monitoring",
+        "List": [
+          "Check lipid profile regularly",
+          "Monitor liver function tests",
+          "Report unexplained muscle pain"
+        ]
+      }
+    ]
+  },
+  {
+    "Medicine Name": "Salbutamol Inhaler 100mcg",
+    "Brand Name": "Asthalin",
+    "Generic": "Salbutamol 100mcg/dose",
+    "Company Name": "ACI Limited",
+    "Quantity": "200 doses",
+    "Previous Price": "250",
+    "Current Price": "230",
+    "Type": "Inhaler",
+    "Ingredient": "Salbutamol",
+    "Stamina": "Short-acting Beta-2 Agonist",
+    "Major Points": "For relief and prevention of bronchospasm in asthma and COPD",
+    "Overviews List": [
+      {
+        "Indications": "Relief of acute asthma symptoms, Prevention of exercise-induced bronchospasm"
+      },
+      {
+        "Dosage": "1-2 inhalations as needed, up to 4 times daily"
+      },
+      {
+        "Contraindications": "Hypersensitivity to salbutamol"
+      }
+    ],
+    "Safety Advices": [
+      {
+        "Pregnancy": "Consult doctor - Generally considered safe"
+      },
+      {
+        "Lactation": "Consult doctor - Safe with monitoring"
+      },
+      {
+        "Alcohol": "Safe - No known interactions"
+      },
+      {
+        "Driving": "Safe - No known effects"
+      },
+      {
+        "Kidney": "Safe - No dose adjustment needed"
+      },
+      {
+        "Liver": "Safe - No dose adjustment needed"
+      }
+    ],
+    "Quick Tips": [
+      {
+        "Heading": "Inhaler Technique",
+        "List": [
+          "Shake well before use",
+          "Breathe out fully before inhaling",
+          "Hold breath for 10 seconds after inhalation"
+        ]
+      },
+      {
+        "Heading": "Maintenance",
+        "List": [
+          "Rinse mouth after use",
+          "Keep inhaler clean",
+          "Monitor number of doses remaining"
+        ]
+      }
+    ]
   }
 ]

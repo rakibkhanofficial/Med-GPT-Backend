@@ -1,7 +1,7 @@
 import os
-from typing import List, Optional
+from typing import List, Optional, Union
 from pydantic_settings import BaseSettings
-from pydantic import AnyHttpUrl, validator
+from pydantic import AnyHttpUrl, validator, Field
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -21,16 +21,16 @@ class Settings(BaseSettings):
     HOST: str = os.getenv("HOST", "0.0.0.0")
     PORT: int = int(os.getenv("PORT", "7000"))
     
-    # CORS
-    BACKEND_CORS_ORIGINS: List[AnyHttpUrl] = []
+    # CORS - Simple parsing
+    BACKEND_CORS_ORIGINS: List[str] = []
     
     @validator("BACKEND_CORS_ORIGINS", pre=True)
-    def assemble_cors_origins(cls, v: str | List[str]) -> List[str] | str:
-        if isinstance(v, str) and not v.startswith("["):
-            return [i.strip() for i in v.split(",")]
-        elif isinstance(v, (list, str)):
+    def assemble_cors_origins(cls, v):
+        if isinstance(v, str):
+            return [i.strip() for i in v.split(",") if i.strip()]
+        elif isinstance(v, list):
             return v
-        raise ValueError(v)
+        return []
     
     # Database
     POSTGRES_SERVER: str = os.getenv("POSTGRES_SERVER", "localhost")
@@ -45,10 +45,13 @@ class Settings(BaseSettings):
             return self.DATABASE_URL
         return f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_SERVER}/{self.POSTGRES_DB}"
     
-    # Redis
+    # Redis (for rate limiting, not Celery)
     REDIS_HOST: str = os.getenv("REDIS_HOST", "localhost")
     REDIS_PORT: int = int(os.getenv("REDIS_PORT", "6379"))
-    REDIS_URL: str = f"redis://{REDIS_HOST}:{REDIS_PORT}"
+    
+    @property
+    def REDIS_URL(self) -> str:
+        return f"redis://{self.REDIS_HOST}:{self.REDIS_PORT}"
     
     # JWT
     SECRET_KEY: str = os.getenv("SECRET_KEY", "your-secret-key-here-change-in-production")
@@ -56,16 +59,6 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "60"))
     REFRESH_TOKEN_EXPIRE_DAYS: int = int(os.getenv("REFRESH_TOKEN_EXPIRE_DAYS", "30"))
-    
-    # Google OAuth
-    GOOGLE_CLIENT_ID: Optional[str] = os.getenv("GOOGLE_CLIENT_ID")
-    GOOGLE_CLIENT_SECRET: Optional[str] = os.getenv("GOOGLE_CLIENT_SECRET")
-    
-    # Apple OAuth
-    APPLE_CLIENT_ID: Optional[str] = os.getenv("APPLE_CLIENT_ID")
-    APPLE_TEAM_ID: Optional[str] = os.getenv("APPLE_TEAM_ID")
-    APPLE_KEY_ID: Optional[str] = os.getenv("APPLE_KEY_ID")
-    APPLE_PRIVATE_KEY: Optional[str] = os.getenv("APPLE_PRIVATE_KEY")
     
     # Gemini AI
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
@@ -75,12 +68,12 @@ class Settings(BaseSettings):
     # OpenAI (for embeddings)
     OPENAI_API_KEY: Optional[str] = os.getenv("OPENAI_API_KEY")
     
-    # Storage (RustFS/S3 compatible)
-    STORAGE_TYPE: str = os.getenv("STORAGE_TYPE", "local")  # local, s3, minio, rustfs
+    # Storage
+    STORAGE_TYPE: str = os.getenv("STORAGE_TYPE", "local")
     STORAGE_PATH: str = os.getenv("STORAGE_PATH", "uploads")
     STORAGE_BUCKET: str = os.getenv("STORAGE_BUCKET", "medgpt")
     
-    # S3 / MinIO / RustFS
+    # S3 / MinIO
     S3_ENDPOINT: Optional[str] = os.getenv("S3_ENDPOINT")
     S3_ACCESS_KEY: Optional[str] = os.getenv("S3_ACCESS_KEY")
     S3_SECRET_KEY: Optional[str] = os.getenv("S3_SECRET_KEY")
@@ -89,22 +82,22 @@ class Settings(BaseSettings):
     
     # Rate Limiting
     RATE_LIMIT_ENABLED: bool = True
-    RATE_LIMIT_GUEST: int = int(os.getenv("RATE_LIMIT_GUEST", "10"))  # requests per minute
+    RATE_LIMIT_GUEST: int = int(os.getenv("RATE_LIMIT_GUEST", "10"))
     RATE_LIMIT_FREE: int = int(os.getenv("RATE_LIMIT_FREE", "30"))
     RATE_LIMIT_PRO: int = int(os.getenv("RATE_LIMIT_PRO", "100"))
     RATE_LIMIT_ENTERPRISE: int = int(os.getenv("RATE_LIMIT_ENTERPRISE", "500"))
     
     # File Upload
-    MAX_FILE_SIZE_GUEST: int = 5 * 1024 * 1024  # 5MB
-    MAX_FILE_SIZE_FREE: int = 10 * 1024 * 1024  # 10MB
-    MAX_FILE_SIZE_PRO: int = 50 * 1024 * 1024   # 50MB
-    MAX_FILE_SIZE_ENTERPRISE: int = 200 * 1024 * 1024  # 200MB
+    MAX_FILE_SIZE_GUEST: int = 5 * 1024 * 1024
+    MAX_FILE_SIZE_FREE: int = 10 * 1024 * 1024
+    MAX_FILE_SIZE_PRO: int = 50 * 1024 * 1024
+    MAX_FILE_SIZE_ENTERPRISE: int = 200 * 1024 * 1024
     
     ALLOWED_EXTENSIONS: List[str] = [
         ".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp",
         ".pdf", ".txt", ".rtf", ".dcm", ".nii"
     ]
-    
+    BACKEND_CORS_ORIGINS: List[str] = Field(default=["http://localhost:3000"], env="BACKEND_CORS_ORIGINS")
     # Email
     SMTP_HOST: Optional[str] = os.getenv("SMTP_HOST")
     SMTP_PORT: int = int(os.getenv("SMTP_PORT", "587"))
@@ -122,5 +115,7 @@ class Settings(BaseSettings):
     class Config:
         case_sensitive = True
         env_file = ".env"
+        env_file_encoding = 'utf-8'
+        extra = 'ignore'  # Ignore extra environment variables
 
 settings = Settings()

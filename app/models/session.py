@@ -22,7 +22,7 @@ class Session(Base):
     is_guest = Column(Boolean, default=False)
     
     # Metadata
-    metadata = Column(JSON, default={})
+    session_metadata = Column(JSON)
     tags = Column(JSON, default=[])
     
     # Counters

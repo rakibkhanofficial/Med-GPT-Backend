@@ -2,7 +2,7 @@
 Rate limiting utilities
 """
 import time
-from typing import Optional, Tuple
+from typing import Optional, Tuple, Dict
 from fastapi import Request, HTTPException, status
 from redis import Redis
 

@@ -1,0 +1,603 @@
+[2026-02-25 18:39:06 +0000] [1] [INFO] Starting gunicorn 21.2.0
+[2026-02-25 18:39:06 +0000] [1] [INFO] Starting MedGPT API server
+[2026-02-25 18:39:06 +0000] [1] [INFO] Listening at: http://0.0.0.0:7000 (1)
+[2026-02-25 18:39:06 +0000] [1] [INFO] Using worker: uvicorn.workers.UvicornWorker
+[2026-02-25 18:39:06 +0000] [19] [INFO] Booting worker with pid: 19
+[2026-02-25 18:39:06 +0000] [19] [INFO] Started server process [19]
+[2026-02-25 18:39:06 +0000] [19] [INFO] Waiting for application startup.
+[2026-02-25 18:39:06 +0000] [20] [INFO] Booting worker with pid: 20
+[2026-02-25 18:39:06 +0000] [21] [INFO] Booting worker with pid: 21
+[2026-02-25 18:39:06 +0000] [20] [INFO] Started server process [20]
+[2026-02-25 18:39:06 +0000] [20] [INFO] Waiting for application startup.
+[2026-02-25 18:39:06 +0000] [21] [INFO] Started server process [21]
+[2026-02-25 18:39:06 +0000] [21] [INFO] Waiting for application startup.
+[2026-02-25 18:39:06 +0000] [22] [INFO] Booting worker with pid: 22
+[2026-02-25 18:39:06 +0000] [19] [INFO] Application startup complete.
+[2026-02-25 18:39:06 +0000] [20] [ERROR] Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "pg_type_typname_nsp_index"
+DETAIL:  Key (typname, typnamespace)=(userrole, 2200) already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 677, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+  File "/usr/local/lib/python3.11/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/main.py", line 35, in lifespan
+    Base.metadata.create_all(bind=engine)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/schema.py", line 5828, in create_all
+    bind._run_ddl_visitor(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 3243, in _run_ddl_visitor
+    conn._run_ddl_visitor(visitorcallable, element, **kwargs)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2447, in _run_ddl_visitor
+    visitorcallable(self.dialect, self, **kwargs).traverse_single(element)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/visitors.py", line 671, in traverse_single
+    return meth(obj, **kw)
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 909, in visit_metadata
+    with self.with_ddl_events(
+  File "/usr/local/lib/python3.11/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 823, in with_ddl_events
+    target.dispatch.before_create(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/event/attr.py", line 487, in __call__
+    fn(*args, **kw)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 853, in __call__
+    return getattr(self.target, self.name)(*arg, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/sqltypes.py", line 1174, in _on_metadata_create
+    t._on_metadata_create(target, bind, **kw)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/named_types.py", line 110, in _on_metadata_create
+    self.create(bind=bind, checkfirst=checkfirst)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/named_types.py", line 339, in create
+    super().create(bind, checkfirst=checkfirst)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/named_types.py", line 51, in create
+    bind._run_ddl_visitor(self.DDLGenerator, self, checkfirst=checkfirst)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2447, in _run_ddl_visitor
+    visitorcallable(self.dialect, self, **kwargs).traverse_single(element)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/visitors.py", line 671, in traverse_single
+    return meth(obj, **kw)
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/named_types.py", line 153, in visit_enum
+    self.connection.execute(CreateEnumType(enum))
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+    return meth(
+           ^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 181, in _execute_on_connection
+    return connection._execute_ddl(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1528, in _execute_ddl
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2343, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "pg_type_typname_nsp_index"
+DETAIL:  Key (typname, typnamespace)=(userrole, 2200) already exists.
+
+[SQL: CREATE TYPE userrole AS ENUM ('USER', 'ADMIN', 'MODERATOR')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+
+[2026-02-25 18:39:06 +0000] [21] [ERROR] Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "pg_type_typname_nsp_index"
+DETAIL:  Key (typname, typnamespace)=(userrole, 2200) already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 677, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+  File "/usr/local/lib/python3.11/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/main.py", line 35, in lifespan
+    Base.metadata.create_all(bind=engine)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/schema.py", line 5828, in create_all
+    bind._run_ddl_visitor(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 3243, in _run_ddl_visitor
+    conn._run_ddl_visitor(visitorcallable, element, **kwargs)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2447, in _run_ddl_visitor
+    visitorcallable(self.dialect, self, **kwargs).traverse_single(element)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/visitors.py", line 671, in traverse_single
+    return meth(obj, **kw)
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 909, in visit_metadata
+    with self.with_ddl_events(
+  File "/usr/local/lib/python3.11/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 823, in with_ddl_events
+    target.dispatch.before_create(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/event/attr.py", line 487, in __call__
+    fn(*args, **kw)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 853, in __call__
+    return getattr(self.target, self.name)(*arg, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/sqltypes.py", line 1174, in _on_metadata_create
+    t._on_metadata_create(target, bind, **kw)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/named_types.py", line 110, in _on_metadata_create
+    self.create(bind=bind, checkfirst=checkfirst)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/named_types.py", line 339, in create
+    super().create(bind, checkfirst=checkfirst)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/named_types.py", line 51, in create
+    bind._run_ddl_visitor(self.DDLGenerator, self, checkfirst=checkfirst)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2447, in _run_ddl_visitor
+    visitorcallable(self.dialect, self, **kwargs).traverse_single(element)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/visitors.py", line 671, in traverse_single
+    return meth(obj, **kw)
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/named_types.py", line 153, in visit_enum
+    self.connection.execute(CreateEnumType(enum))
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+    return meth(
+           ^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 181, in _execute_on_connection
+    return connection._execute_ddl(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1528, in _execute_ddl
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2343, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "pg_type_typname_nsp_index"
+DETAIL:  Key (typname, typnamespace)=(userrole, 2200) already exists.
+
+[SQL: CREATE TYPE userrole AS ENUM ('USER', 'ADMIN', 'MODERATOR')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+
+[2026-02-25 18:39:06 +0000] [20] [ERROR] Application startup failed. Exiting.
+[2026-02-25 18:39:06 +0000] [21] [ERROR] Application startup failed. Exiting.
+[2026-02-25 18:39:06 +0000] [20] [INFO] Worker exiting (pid: 20)
+[2026-02-25 18:39:06 +0000] [21] [INFO] Worker exiting (pid: 21)
+[2026-02-25 18:39:06 +0000] [22] [INFO] Started server process [22]
+[2026-02-25 18:39:06 +0000] [22] [INFO] Waiting for application startup.
+[2026-02-25 18:39:06 +0000] [22] [INFO] Application startup complete.
+[2026-02-25 18:39:06 +0000] [23] [INFO] Booting worker with pid: 23
+[2026-02-25 18:39:06 +0000] [23] [INFO] Started server process [23]
+[2026-02-25 18:39:06 +0000] [23] [INFO] Waiting for application startup.
+[2026-02-25 18:39:06 +0000] [24] [INFO] Booting worker with pid: 24
+[2026-02-25 18:39:06 +0000] [23] [INFO] Application startup complete.
+[2026-02-25 18:39:06 +0000] [24] [INFO] Started server process [24]
+[2026-02-25 18:39:06 +0000] [24] [INFO] Waiting for application startup.
+[2026-02-25 18:39:06 +0000] [25] [INFO] Booting worker with pid: 25
+[2026-02-25 18:39:06 +0000] [24] [INFO] Application startup complete.
+[2026-02-25 18:39:06 +0000] [25] [INFO] Started server process [25]
+[2026-02-25 18:39:06 +0000] [25] [INFO] Waiting for application startup.
+[2026-02-25 18:39:06 +0000] [25] [INFO] Application startup complete.
+[2026-02-25 18:39:06 +0000] [26] [INFO] Booting worker with pid: 26
+[2026-02-25 18:39:06 +0000] [27] [INFO] Booting worker with pid: 27
+[2026-02-25 18:39:06 +0000] [28] [INFO] Booting worker with pid: 28
+[2026-02-25 18:39:06 +0000] [26] [INFO] Started server process [26]
+[2026-02-25 18:39:06 +0000] [26] [INFO] Waiting for application startup.
+[2026-02-25 18:39:06 +0000] [27] [INFO] Started server process [27]
+[2026-02-25 18:39:06 +0000] [27] [INFO] Waiting for application startup.
+[2026-02-25 18:39:06 +0000] [26] [INFO] Application startup complete.
+[2026-02-25 18:39:06 +0000] [28] [INFO] Started server process [28]
+[2026-02-25 18:39:06 +0000] [28] [INFO] Waiting for application startup.
+[2026-02-25 18:39:06 +0000] [27] [INFO] Application startup complete.
+[2026-02-25 18:39:06 +0000] [28] [INFO] Application startup complete.
+[2026-02-25 18:39:06 +0000] [29] [INFO] Booting worker with pid: 29
+[2026-02-25 18:39:06 +0000] [29] [INFO] Started server process [29]
+[2026-02-25 18:39:06 +0000] [29] [INFO] Waiting for application startup.
+[2026-02-25 18:39:06 +0000] [29] [INFO] Application startup complete.
+[2026-02-25 18:39:06 +0000] [30] [INFO] Booting worker with pid: 30
+[2026-02-25 18:39:06 +0000] [30] [INFO] Started server process [30]
+[2026-02-25 18:39:06 +0000] [30] [INFO] Waiting for application startup.
+[2026-02-25 18:39:06 +0000] [31] [INFO] Booting worker with pid: 31
+[2026-02-25 18:39:06 +0000] [30] [INFO] Application startup complete.
+[2026-02-25 18:39:06 +0000] [31] [INFO] Started server process [31]
+[2026-02-25 18:39:06 +0000] [31] [INFO] Waiting for application startup.
+[2026-02-25 18:39:06 +0000] [32] [INFO] Booting worker with pid: 32
+[2026-02-25 18:39:07 +0000] [31] [INFO] Application startup complete.
+[2026-02-25 18:39:07 +0000] [32] [INFO] Started server process [32]
+[2026-02-25 18:39:07 +0000] [32] [INFO] Waiting for application startup.
+[2026-02-25 18:39:07 +0000] [32] [INFO] Application startup complete.
+[2026-02-25 18:39:07 +0000] [33] [INFO] Booting worker with pid: 33
+[2026-02-25 18:39:07 +0000] [34] [INFO] Booting worker with pid: 34
+[2026-02-25 18:39:07 +0000] [33] [INFO] Started server process [33]
+[2026-02-25 18:39:07 +0000] [33] [INFO] Waiting for application startup.
+[2026-02-25 18:39:07 +0000] [34] [INFO] Started server process [34]
+[2026-02-25 18:39:07 +0000] [34] [INFO] Waiting for application startup.
+[2026-02-25 18:39:07 +0000] [33] [INFO] Application startup complete.
+[2026-02-25 18:39:07 +0000] [34] [INFO] Application startup complete.
+[2026-02-25 18:39:07 +0000] [35] [INFO] Booting worker with pid: 35
+[2026-02-25 18:39:07 +0000] [1] [ERROR] Worker (pid:20) exited with code 3
+[2026-02-25 18:39:07 +0000] [25] [INFO] Shutting down
+[2026-02-25 18:39:07 +0000] [25] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:39:07 +0000] [27] [INFO] Shutting down
+[2026-02-25 18:39:07 +0000] [27] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:39:07 +0000] [1] [ERROR] Worker (pid:21) was sent SIGTERM!
+[2026-02-25 18:39:07 +0000] [23] [INFO] Shutting down
+[2026-02-25 18:39:07 +0000] [23] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:39:07 +0000] [31] [INFO] Shutting down
+[2026-02-25 18:39:07 +0000] [31] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:39:07 +0000] [35] [INFO] Started server process [35]
+[2026-02-25 18:39:07 +0000] [35] [INFO] Waiting for application startup.
+[2026-02-25 18:39:07 +0000] [28] [INFO] Shutting down
+[2026-02-25 18:39:07 +0000] [22] [INFO] Shutting down
+[2026-02-25 18:39:07 +0000] [28] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:39:07 +0000] [22] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:39:07 +0000] [35] [INFO] Application startup complete.
+[2026-02-25 18:39:07 +0000] [33] [INFO] Shutting down
+[2026-02-25 18:39:07 +0000] [34] [INFO] Shutting down
+[2026-02-25 18:39:07 +0000] [33] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:39:07 +0000] [34] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:39:07 +0000] [24] [INFO] Shutting down
+[2026-02-25 18:39:07 +0000] [24] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:39:07 +0000] [30] [INFO] Shutting down
+[2026-02-25 18:39:07 +0000] [30] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:39:07 +0000] [32] [INFO] Shutting down
+[2026-02-25 18:39:07 +0000] [19] [INFO] Shutting down
+[2026-02-25 18:39:07 +0000] [32] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:39:07 +0000] [19] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:39:07 +0000] [29] [INFO] Shutting down
+[2026-02-25 18:39:07 +0000] [29] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:39:07 +0000] [26] [INFO] Shutting down
+[2026-02-25 18:39:07 +0000] [26] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:39:07 +0000] [25] [INFO] Waiting for application shutdown.
+[2026-02-25 18:39:07 +0000] [25] [INFO] Application shutdown complete.
+[2026-02-25 18:39:07 +0000] [25] [INFO] Finished server process [25]
+[2026-02-25 18:39:07 +0000] [27] [INFO] Waiting for application shutdown.
+[2026-02-25 18:39:07 +0000] [25] [INFO] Worker exiting (pid: 25)
+[2026-02-25 18:39:07 +0000] [27] [INFO] Application shutdown complete.
+[2026-02-25 18:39:07 +0000] [27] [INFO] Finished server process [27]
+[2026-02-25 18:39:07 +0000] [27] [INFO] Worker exiting (pid: 27)
+[2026-02-25 18:39:07 +0000] [23] [INFO] Waiting for application shutdown.
+[2026-02-25 18:39:07 +0000] [23] [INFO] Application shutdown complete.
+[2026-02-25 18:39:07 +0000] [23] [INFO] Finished server process [23]
+[2026-02-25 18:39:07 +0000] [23] [INFO] Worker exiting (pid: 23)
+[2026-02-25 18:39:07 +0000] [31] [INFO] Waiting for application shutdown.
+[2026-02-25 18:39:07 +0000] [31] [INFO] Application shutdown complete.
+[2026-02-25 18:39:07 +0000] [31] [INFO] Finished server process [31]
+[2026-02-25 18:39:07 +0000] [31] [INFO] Worker exiting (pid: 31)
+[2026-02-25 18:39:07 +0000] [28] [INFO] Waiting for application shutdown.
+[2026-02-25 18:39:07 +0000] [22] [INFO] Waiting for application shutdown.
+[2026-02-25 18:39:07 +0000] [28] [INFO] Application shutdown complete.
+[2026-02-25 18:39:07 +0000] [22] [INFO] Application shutdown complete.
+[2026-02-25 18:39:07 +0000] [28] [INFO] Finished server process [28]
+[2026-02-25 18:39:07 +0000] [22] [INFO] Finished server process [22]
+[2026-02-25 18:39:07 +0000] [28] [INFO] Worker exiting (pid: 28)
+[2026-02-25 18:39:07 +0000] [22] [INFO] Worker exiting (pid: 22)
+[2026-02-25 18:39:07 +0000] [34] [INFO] Waiting for application shutdown.
+[2026-02-25 18:39:07 +0000] [33] [INFO] Waiting for application shutdown.
+[2026-02-25 18:39:07 +0000] [34] [INFO] Application shutdown complete.
+[2026-02-25 18:39:07 +0000] [34] [INFO] Finished server process [34]
+[2026-02-25 18:39:07 +0000] [33] [INFO] Application shutdown complete.
+[2026-02-25 18:39:07 +0000] [24] [INFO] Waiting for application shutdown.
+[2026-02-25 18:39:07 +0000] [33] [INFO] Finished server process [33]
+[2026-02-25 18:39:07 +0000] [24] [INFO] Application shutdown complete.
+[2026-02-25 18:39:07 +0000] [34] [INFO] Worker exiting (pid: 34)
+[2026-02-25 18:39:07 +0000] [30] [INFO] Waiting for application shutdown.
+[2026-02-25 18:39:07 +0000] [24] [INFO] Finished server process [24]
+[2026-02-25 18:39:07 +0000] [33] [INFO] Worker exiting (pid: 33)
+[2026-02-25 18:39:07 +0000] [24] [INFO] Worker exiting (pid: 24)
+[2026-02-25 18:39:07 +0000] [30] [INFO] Application shutdown complete.
+[2026-02-25 18:39:07 +0000] [30] [INFO] Finished server process [30]
+[2026-02-25 18:39:07 +0000] [30] [INFO] Worker exiting (pid: 30)
+[2026-02-25 18:39:07 +0000] [19] [INFO] Waiting for application shutdown.
+[2026-02-25 18:39:07 +0000] [19] [INFO] Application shutdown complete.
+[2026-02-25 18:39:07 +0000] [19] [INFO] Finished server process [19]
+[2026-02-25 18:39:07 +0000] [32] [INFO] Waiting for application shutdown.
+[2026-02-25 18:39:07 +0000] [32] [INFO] Application shutdown complete.
+[2026-02-25 18:39:07 +0000] [19] [INFO] Worker exiting (pid: 19)
+[2026-02-25 18:39:07 +0000] [32] [INFO] Finished server process [32]
+[2026-02-25 18:39:07 +0000] [32] [INFO] Worker exiting (pid: 32)
+[2026-02-25 18:39:07 +0000] [26] [INFO] Waiting for application shutdown.
+[2026-02-25 18:39:07 +0000] [29] [INFO] Waiting for application shutdown.
+[2026-02-25 18:39:07 +0000] [26] [INFO] Application shutdown complete.
+[2026-02-25 18:39:07 +0000] [26] [INFO] Finished server process [26]
+[2026-02-25 18:39:07 +0000] [29] [INFO] Application shutdown complete.
+[2026-02-25 18:39:07 +0000] [26] [INFO] Worker exiting (pid: 26)
+[2026-02-25 18:39:07 +0000] [29] [INFO] Finished server process [29]
+[2026-02-25 18:39:07 +0000] [29] [INFO] Worker exiting (pid: 29)
+[2026-02-25 18:39:37 +0000] [1] [ERROR] Shutting down: Master
+[2026-02-25 18:39:37 +0000] [1] [ERROR] Reason: Worker failed to boot.
+[2026-02-25 18:39:37 +0000] [1] [INFO] Stopping MedGPT API server
+[2026-02-25 18:45:27 +0000] [1] [INFO] Starting gunicorn 21.2.0
+[2026-02-25 18:45:27 +0000] [1] [INFO] Starting MedGPT API server
+[2026-02-25 18:45:27 +0000] [1] [INFO] Listening at: http://0.0.0.0:7000 (1)
+[2026-02-25 18:45:27 +0000] [1] [INFO] Using worker: uvicorn.workers.UvicornWorker
+[2026-02-25 18:45:27 +0000] [18] [INFO] Booting worker with pid: 18
+[2026-02-25 18:45:27 +0000] [18] [INFO] Started server process [18]
+[2026-02-25 18:45:27 +0000] [18] [INFO] Waiting for application startup.
+[2026-02-25 18:45:27 +0000] [19] [INFO] Booting worker with pid: 19
+[2026-02-25 18:45:27 +0000] [19] [INFO] Started server process [19]
+[2026-02-25 18:45:27 +0000] [19] [INFO] Waiting for application startup.
+[2026-02-25 18:45:27 +0000] [18] [INFO] Application startup complete.
+[2026-02-25 18:45:27 +0000] [19] [ERROR] Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "pg_type_typname_nsp_index"
+DETAIL:  Key (typname, typnamespace)=(userrole, 2200) already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 677, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+  File "/usr/local/lib/python3.11/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/main.py", line 35, in lifespan
+    Base.metadata.create_all(bind=engine)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/schema.py", line 5828, in create_all
+    bind._run_ddl_visitor(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 3243, in _run_ddl_visitor
+    conn._run_ddl_visitor(visitorcallable, element, **kwargs)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2447, in _run_ddl_visitor
+    visitorcallable(self.dialect, self, **kwargs).traverse_single(element)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/visitors.py", line 671, in traverse_single
+    return meth(obj, **kw)
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 909, in visit_metadata
+    with self.with_ddl_events(
+  File "/usr/local/lib/python3.11/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 823, in with_ddl_events
+    target.dispatch.before_create(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/event/attr.py", line 487, in __call__
+    fn(*args, **kw)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 853, in __call__
+    return getattr(self.target, self.name)(*arg, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/sqltypes.py", line 1174, in _on_metadata_create
+    t._on_metadata_create(target, bind, **kw)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/named_types.py", line 110, in _on_metadata_create
+    self.create(bind=bind, checkfirst=checkfirst)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/named_types.py", line 339, in create
+    super().create(bind, checkfirst=checkfirst)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/named_types.py", line 51, in create
+    bind._run_ddl_visitor(self.DDLGenerator, self, checkfirst=checkfirst)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2447, in _run_ddl_visitor
+    visitorcallable(self.dialect, self, **kwargs).traverse_single(element)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/visitors.py", line 671, in traverse_single
+    return meth(obj, **kw)
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/named_types.py", line 153, in visit_enum
+    self.connection.execute(CreateEnumType(enum))
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+    return meth(
+           ^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 181, in _execute_on_connection
+    return connection._execute_ddl(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1528, in _execute_ddl
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2343, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 922, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "pg_type_typname_nsp_index"
+DETAIL:  Key (typname, typnamespace)=(userrole, 2200) already exists.
+
+[SQL: CREATE TYPE userrole AS ENUM ('USER', 'ADMIN', 'MODERATOR')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+
+[2026-02-25 18:45:27 +0000] [19] [ERROR] Application startup failed. Exiting.
+[2026-02-25 18:45:27 +0000] [19] [INFO] Worker exiting (pid: 19)
+[2026-02-25 18:45:27 +0000] [20] [INFO] Booting worker with pid: 20
+[2026-02-25 18:45:27 +0000] [20] [INFO] Started server process [20]
+[2026-02-25 18:45:27 +0000] [20] [INFO] Waiting for application startup.
+[2026-02-25 18:45:27 +0000] [20] [INFO] Application startup complete.
+[2026-02-25 18:45:27 +0000] [21] [INFO] Booting worker with pid: 21
+[2026-02-25 18:45:27 +0000] [21] [INFO] Started server process [21]
+[2026-02-25 18:45:27 +0000] [21] [INFO] Waiting for application startup.
+[2026-02-25 18:45:27 +0000] [21] [INFO] Application startup complete.
+[2026-02-25 18:45:28 +0000] [22] [INFO] Booting worker with pid: 22
+[2026-02-25 18:45:28 +0000] [22] [INFO] Started server process [22]
+[2026-02-25 18:45:28 +0000] [22] [INFO] Waiting for application startup.
+[2026-02-25 18:45:28 +0000] [22] [INFO] Application startup complete.
+[2026-02-25 18:45:28 +0000] [23] [INFO] Booting worker with pid: 23
+[2026-02-25 18:45:28 +0000] [23] [INFO] Started server process [23]
+[2026-02-25 18:45:28 +0000] [23] [INFO] Waiting for application startup.
+[2026-02-25 18:45:28 +0000] [24] [INFO] Booting worker with pid: 24
+[2026-02-25 18:45:28 +0000] [23] [INFO] Application startup complete.
+[2026-02-25 18:45:28 +0000] [25] [INFO] Booting worker with pid: 25
+[2026-02-25 18:45:28 +0000] [24] [INFO] Started server process [24]
+[2026-02-25 18:45:28 +0000] [24] [INFO] Waiting for application startup.
+[2026-02-25 18:45:28 +0000] [25] [INFO] Started server process [25]
+[2026-02-25 18:45:28 +0000] [25] [INFO] Waiting for application startup.
+[2026-02-25 18:45:28 +0000] [24] [INFO] Application startup complete.
+[2026-02-25 18:45:28 +0000] [25] [INFO] Application startup complete.
+[2026-02-25 18:45:28 +0000] [26] [INFO] Booting worker with pid: 26
+[2026-02-25 18:45:28 +0000] [27] [INFO] Booting worker with pid: 27
+[2026-02-25 18:45:28 +0000] [26] [INFO] Started server process [26]
+[2026-02-25 18:45:28 +0000] [26] [INFO] Waiting for application startup.
+[2026-02-25 18:45:28 +0000] [27] [INFO] Started server process [27]
+[2026-02-25 18:45:28 +0000] [27] [INFO] Waiting for application startup.
+[2026-02-25 18:45:28 +0000] [26] [INFO] Application startup complete.
+[2026-02-25 18:45:28 +0000] [27] [INFO] Application startup complete.
+[2026-02-25 18:45:28 +0000] [28] [INFO] Booting worker with pid: 28
+[2026-02-25 18:45:28 +0000] [28] [INFO] Started server process [28]
+[2026-02-25 18:45:28 +0000] [28] [INFO] Waiting for application startup.
+[2026-02-25 18:45:28 +0000] [29] [INFO] Booting worker with pid: 29
+[2026-02-25 18:45:28 +0000] [28] [INFO] Application startup complete.
+[2026-02-25 18:45:28 +0000] [29] [INFO] Started server process [29]
+[2026-02-25 18:45:28 +0000] [29] [INFO] Waiting for application startup.
+[2026-02-25 18:45:28 +0000] [29] [INFO] Application startup complete.
+[2026-02-25 18:45:28 +0000] [30] [INFO] Booting worker with pid: 30
+[2026-02-25 18:45:28 +0000] [1] [ERROR] Worker (pid:19) exited with code 3
+[2026-02-25 18:45:28 +0000] [1] [ERROR] Worker (pid:30) was sent SIGTERM!
+[2026-02-25 18:45:28 +0000] [22] [INFO] Shutting down
+[2026-02-25 18:45:28 +0000] [22] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:45:28 +0000] [26] [INFO] Shutting down
+[2026-02-25 18:45:28 +0000] [26] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:45:28 +0000] [24] [INFO] Shutting down
+[2026-02-25 18:45:28 +0000] [24] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:45:28 +0000] [28] [INFO] Shutting down
+[2026-02-25 18:45:28 +0000] [28] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:45:28 +0000] [27] [INFO] Shutting down
+[2026-02-25 18:45:28 +0000] [27] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:45:28 +0000] [25] [INFO] Shutting down
+[2026-02-25 18:45:28 +0000] [25] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:45:28 +0000] [21] [INFO] Shutting down
+[2026-02-25 18:45:28 +0000] [21] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:45:28 +0000] [20] [INFO] Shutting down
+[2026-02-25 18:45:28 +0000] [20] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:45:28 +0000] [29] [INFO] Shutting down
+[2026-02-25 18:45:28 +0000] [29] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:45:28 +0000] [23] [INFO] Shutting down
+[2026-02-25 18:45:28 +0000] [23] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:45:28 +0000] [18] [INFO] Shutting down
+[2026-02-25 18:45:28 +0000] [18] [INFO] Error while closing socket [Errno 9] Bad file descriptor
+[2026-02-25 18:45:28 +0000] [22] [INFO] Waiting for application shutdown.
+[2026-02-25 18:45:28 +0000] [26] [INFO] Waiting for application shutdown.
+[2026-02-25 18:45:28 +0000] [24] [INFO] Waiting for application shutdown.
+[2026-02-25 18:45:28 +0000] [22] [INFO] Application shutdown complete.
+[2026-02-25 18:45:28 +0000] [26] [INFO] Application shutdown complete.
+[2026-02-25 18:45:28 +0000] [22] [INFO] Finished server process [22]
+[2026-02-25 18:45:28 +0000] [26] [INFO] Finished server process [26]
+[2026-02-25 18:45:28 +0000] [24] [INFO] Application shutdown complete.
+[2026-02-25 18:45:28 +0000] [24] [INFO] Finished server process [24]
+[2026-02-25 18:45:28 +0000] [26] [INFO] Worker exiting (pid: 26)
+[2026-02-25 18:45:28 +0000] [28] [INFO] Waiting for application shutdown.
+[2026-02-25 18:45:28 +0000] [22] [INFO] Worker exiting (pid: 22)
+[2026-02-25 18:45:28 +0000] [28] [INFO] Application shutdown complete.
+[2026-02-25 18:45:28 +0000] [24] [INFO] Worker exiting (pid: 24)
+[2026-02-25 18:45:28 +0000] [28] [INFO] Finished server process [28]
+[2026-02-25 18:45:28 +0000] [27] [INFO] Waiting for application shutdown.
+[2026-02-25 18:45:28 +0000] [28] [INFO] Worker exiting (pid: 28)
+[2026-02-25 18:45:28 +0000] [27] [INFO] Application shutdown complete.
+[2026-02-25 18:45:28 +0000] [27] [INFO] Finished server process [27]
+[2026-02-25 18:45:28 +0000] [27] [INFO] Worker exiting (pid: 27)
+[2026-02-25 18:45:28 +0000] [25] [INFO] Waiting for application shutdown.
+[2026-02-25 18:45:28 +0000] [25] [INFO] Application shutdown complete.
+[2026-02-25 18:45:28 +0000] [25] [INFO] Finished server process [25]
+[2026-02-25 18:45:28 +0000] [21] [INFO] Waiting for application shutdown.
+[2026-02-25 18:45:28 +0000] [21] [INFO] Application shutdown complete.
+[2026-02-25 18:45:28 +0000] [25] [INFO] Worker exiting (pid: 25)
+[2026-02-25 18:45:28 +0000] [21] [INFO] Finished server process [21]
+[2026-02-25 18:45:28 +0000] [21] [INFO] Worker exiting (pid: 21)
+[2026-02-25 18:45:28 +0000] [20] [INFO] Waiting for application shutdown.
+[2026-02-25 18:45:28 +0000] [20] [INFO] Application shutdown complete.
+[2026-02-25 18:45:28 +0000] [20] [INFO] Finished server process [20]
+[2026-02-25 18:45:28 +0000] [29] [INFO] Waiting for application shutdown.
+[2026-02-25 18:45:28 +0000] [23] [INFO] Waiting for application shutdown.
+[2026-02-25 18:45:28 +0000] [20] [INFO] Worker exiting (pid: 20)
+[2026-02-25 18:45:28 +0000] [29] [INFO] Application shutdown complete.
+[2026-02-25 18:45:28 +0000] [29] [INFO] Finished server process [29]
+[2026-02-25 18:45:28 +0000] [29] [INFO] Worker exiting (pid: 29)
+[2026-02-25 18:45:28 +0000] [23] [INFO] Application shutdown complete.
+[2026-02-25 18:45:28 +0000] [23] [INFO] Finished server process [23]
+[2026-02-25 18:45:28 +0000] [23] [INFO] Worker exiting (pid: 23)
+[2026-02-25 18:45:28 +0000] [18] [INFO] Waiting for application shutdown.
+[2026-02-25 18:45:28 +0000] [18] [INFO] Application shutdown complete.
+[2026-02-25 18:45:28 +0000] [18] [INFO] Finished server process [18]
+[2026-02-25 18:45:28 +0000] [18] [INFO] Worker exiting (pid: 18)
+[2026-02-25 18:45:30 +0000] [1] [ERROR] Shutting down: Master
+[2026-02-25 18:45:30 +0000] [1] [ERROR] Reason: Worker failed to boot.
+[2026-02-25 18:45:30 +0000] [1] [INFO] Stopping MedGPT API server
+[2026-02-25 18:48:48 +0000] [1] [INFO] Starting gunicorn 21.2.0
+[2026-02-25 18:48:48 +0000] [1] [INFO] Starting MedGPT API server
+[2026-02-25 18:48:48 +0000] [1] [INFO] Listening at: http://0.0.0.0:7000 (1)
+[2026-02-25 18:48:48 +0000] [1] [INFO] Using worker: uvicorn.workers.UvicornWorker
+[2026-02-25 18:48:48 +0000] [19] [INFO] Booting worker with pid: 19
+[2026-02-25 18:48:48 +0000] [19] [INFO] Started server process [19]
+[2026-02-25 18:48:48 +0000] [19] [INFO] Waiting for application startup.
+[2026-02-25 18:48:48 +0000] [19] [INFO] Application startup complete.
+[2026-02-25 18:48:48 +0000] [20] [INFO] Booting worker with pid: 20
+[2026-02-25 18:48:48 +0000] [21] [INFO] Booting worker with pid: 21
+[2026-02-25 18:48:48 +0000] [20] [INFO] Started server process [20]
+[2026-02-25 18:48:48 +0000] [20] [INFO] Waiting for application startup.
+[2026-02-25 18:48:48 +0000] [21] [INFO] Started server process [21]
+[2026-02-25 18:48:48 +0000] [21] [INFO] Waiting for application startup.
+[2026-02-25 18:48:48 +0000] [22] [INFO] Booting worker with pid: 22
+[2026-02-25 18:48:48 +0000] [20] [INFO] Application startup complete.
+[2026-02-25 18:48:48 +0000] [21] [INFO] Application startup complete.
+[2026-02-25 18:48:49 +0000] [22] [INFO] Started server process [22]
+[2026-02-25 18:48:49 +0000] [22] [INFO] Waiting for application startup.
+[2026-02-25 18:48:49 +0000] [22] [INFO] Application startup complete.
+[2026-02-25 18:48:49 +0000] [23] [INFO] Booting worker with pid: 23
+[2026-02-25 18:48:49 +0000] [23] [INFO] Started server process [23]
+[2026-02-25 18:48:49 +0000] [23] [INFO] Waiting for application startup.
+[2026-02-25 18:48:49 +0000] [23] [INFO] Application startup complete.
+[2026-02-25 18:48:49 +0000] [24] [INFO] Booting worker with pid: 24
+[2026-02-25 18:48:49 +0000] [25] [INFO] Booting worker with pid: 25
+[2026-02-25 18:48:49 +0000] [24] [INFO] Started server process [24]
+[2026-02-25 18:48:49 +0000] [24] [INFO] Waiting for application startup.
+[2026-02-25 18:48:49 +0000] [26] [INFO] Booting worker with pid: 26
+[2026-02-25 18:48:49 +0000] [25] [INFO] Started server process [25]
+[2026-02-25 18:48:49 +0000] [25] [INFO] Waiting for application startup.
+[2026-02-25 18:48:49 +0000] [24] [INFO] Application startup complete.
+[2026-02-25 18:48:49 +0000] [26] [INFO] Started server process [26]
+[2026-02-25 18:48:49 +0000] [26] [INFO] Waiting for application startup.
+[2026-02-25 18:48:49 +0000] [25] [INFO] Application startup complete.
+[2026-02-25 18:48:49 +0000] [26] [INFO] Application startup complete.
+[2026-02-25 18:48:49 +0000] [27] [INFO] Booting worker with pid: 27
+[2026-02-25 18:48:49 +0000] [27] [INFO] Started server process [27]
+[2026-02-25 18:48:49 +0000] [27] [INFO] Waiting for application startup.
+[2026-02-25 18:48:49 +0000] [28] [INFO] Booting worker with pid: 28
+[2026-02-25 18:48:49 +0000] [27] [INFO] Application startup complete.
+[2026-02-25 18:48:49 +0000] [29] [INFO] Booting worker with pid: 29
+[2026-02-25 18:48:49 +0000] [28] [INFO] Started server process [28]
+[2026-02-25 18:48:49 +0000] [28] [INFO] Waiting for application startup.
+[2026-02-25 18:48:49 +0000] [30] [INFO] Booting worker with pid: 30
+[2026-02-25 18:48:49 +0000] [29] [INFO] Started server process [29]
+[2026-02-25 18:48:49 +0000] [29] [INFO] Waiting for application startup.
+[2026-02-25 18:48:49 +0000] [28] [INFO] Application startup complete.
+[2026-02-25 18:48:49 +0000] [30] [INFO] Started server process [30]
+[2026-02-25 18:48:49 +0000] [30] [INFO] Waiting for application startup.
+[2026-02-25 18:48:49 +0000] [31] [INFO] Booting worker with pid: 31
+[2026-02-25 18:48:49 +0000] [29] [INFO] Application startup complete.
+[2026-02-25 18:48:49 +0000] [32] [INFO] Booting worker with pid: 32
+[2026-02-25 18:48:49 +0000] [31] [INFO] Started server process [31]
+[2026-02-25 18:48:49 +0000] [31] [INFO] Waiting for application startup.
+[2026-02-25 18:48:49 +0000] [30] [INFO] Application startup complete.
+[2026-02-25 18:48:49 +0000] [32] [INFO] Started server process [32]
+[2026-02-25 18:48:49 +0000] [32] [INFO] Waiting for application startup.
+[2026-02-25 18:48:49 +0000] [33] [INFO] Booting worker with pid: 33
+[2026-02-25 18:48:49 +0000] [31] [INFO] Application startup complete.
+[2026-02-25 18:48:49 +0000] [32] [INFO] Application startup complete.
+[2026-02-25 18:48:49 +0000] [33] [INFO] Started server process [33]
+[2026-02-25 18:48:49 +0000] [33] [INFO] Waiting for application startup.
+[2026-02-25 18:48:49 +0000] [34] [INFO] Booting worker with pid: 34
+[2026-02-25 18:48:49 +0000] [33] [INFO] Application startup complete.
+[2026-02-25 18:48:49 +0000] [34] [INFO] Started server process [34]
+[2026-02-25 18:48:49 +0000] [34] [INFO] Waiting for application startup.
+[2026-02-25 18:48:49 +0000] [35] [INFO] Booting worker with pid: 35
+[2026-02-25 18:48:49 +0000] [34] [INFO] Application startup complete.
+[2026-02-25 18:48:49 +0000] [35] [INFO] Started server process [35]
+[2026-02-25 18:48:49 +0000] [35] [INFO] Waiting for application startup.
+[2026-02-25 18:48:49 +0000] [35] [INFO] Application startup complete.

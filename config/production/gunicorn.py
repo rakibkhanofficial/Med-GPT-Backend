@@ -34,10 +34,13 @@ access_log_format = '%(h)s %(l)s %(u)s %(t)s "%(r)s" %(s)s %(b)s "%(f)s" "%(a)s"
 
 # Server mechanics
 daemon = False
-pidfile = "/var/run/medgpt/gunicorn.pid"
+pidfile = "/tmp/gunicorn.pid"  # Changed from /var/run/medgpt/gunicorn.pid
 umask = 0o022
-user = "medgpt"
-group = "medgpt"
+
+# Don't use specific user/group - let Docker handle it
+# user = "medgpt"  # Comment this out
+# group = "medgpt" # Comment this out
+
 tmp_upload_dir = "/tmp/medgpt-uploads"
 
 # Preload application
@@ -49,8 +52,6 @@ def on_starting(server):
     server.log.info("Starting MedGPT API server")
     
     # Ensure directories exist
-    Path("/var/log/medgpt").mkdir(parents=True, exist_ok=True)
-    Path("/var/run/medgpt").mkdir(parents=True, exist_ok=True)
     Path("/tmp/medgpt-uploads").mkdir(parents=True, exist_ok=True)
 
 def on_exit(server):

@@ -15,7 +15,7 @@ from app.schemas.session import (
     SessionDetail, SessionListResponse
 )
 from app.schemas.chat import (
-    ChatMessage, FeedbackRequest, FileInfo,
+    ChatMessage, FeedbackRequest, FileInfo as ChatFileInfo,
     MessageResponse, ChatHistoryResponse
 )
 from app.schemas.subscription import (
@@ -23,7 +23,8 @@ from app.schemas.subscription import (
     SubscriptionResponse, InvoiceResponse
 )
 from app.schemas.file import (
-    FileUploadResponse, FileMetadata, FileListResponse
+    FileUploadResponse, FileMetadata, FileListResponse, 
+    FileInfo, FileUploadRequest, FileDeleteResponse
 )
 
 __all__ = [
@@ -41,7 +42,7 @@ __all__ = [
     "SessionDetail", "SessionListResponse",
     
     # Chat schemas
-    "ChatMessage", "FeedbackRequest", "FileInfo",
+    "ChatMessage", "FeedbackRequest", "ChatFileInfo",
     "MessageResponse", "ChatHistoryResponse",
     
     # Subscription schemas
@@ -49,5 +50,6 @@ __all__ = [
     "SubscriptionResponse", "InvoiceResponse",
     
     # File schemas
-    "FileUploadResponse", "FileMetadata", "FileListResponse"
+    "FileUploadResponse", "FileMetadata", "FileListResponse",
+    "FileInfo", "FileUploadRequest", "FileDeleteResponse"
 ]
