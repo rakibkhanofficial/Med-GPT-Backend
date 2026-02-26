@@ -1,7 +1,6 @@
 import os
-from typing import List, Optional, Union
+from typing import List, Optional
 from pydantic_settings import BaseSettings
-from pydantic import AnyHttpUrl, validator, Field
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -21,17 +20,6 @@ class Settings(BaseSettings):
     HOST: str = os.getenv("HOST", "0.0.0.0")
     PORT: int = int(os.getenv("PORT", "7000"))
     
-    # CORS - Simple parsing
-    BACKEND_CORS_ORIGINS: List[str] = []
-    
-    @validator("BACKEND_CORS_ORIGINS", pre=True)
-    def assemble_cors_origins(cls, v):
-        if isinstance(v, str):
-            return [i.strip() for i in v.split(",") if i.strip()]
-        elif isinstance(v, list):
-            return v
-        return []
-    
     # Database
     POSTGRES_SERVER: str = os.getenv("POSTGRES_SERVER", "localhost")
     POSTGRES_USER: str = os.getenv("POSTGRES_USER", "medgpt")
@@ -45,7 +33,7 @@ class Settings(BaseSettings):
             return self.DATABASE_URL
         return f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_SERVER}/{self.POSTGRES_DB}"
     
-    # Redis (for rate limiting, not Celery)
+    # Redis
     REDIS_HOST: str = os.getenv("REDIS_HOST", "localhost")
     REDIS_PORT: int = int(os.getenv("REDIS_PORT", "6379"))
     
@@ -65,7 +53,7 @@ class Settings(BaseSettings):
     GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-1.5-flash")
     GEMINI_VISION_MODEL: str = os.getenv("GEMINI_VISION_MODEL", "gemini-1.5-pro-vision")
     
-    # OpenAI (for embeddings)
+    # OpenAI
     OPENAI_API_KEY: Optional[str] = os.getenv("OPENAI_API_KEY")
     
     # Storage
@@ -97,7 +85,7 @@ class Settings(BaseSettings):
         ".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp",
         ".pdf", ".txt", ".rtf", ".dcm", ".nii"
     ]
-    BACKEND_CORS_ORIGINS: List[str] = Field(default=["http://localhost:3000"], env="BACKEND_CORS_ORIGINS")
+    
     # Email
     SMTP_HOST: Optional[str] = os.getenv("SMTP_HOST")
     SMTP_PORT: int = int(os.getenv("SMTP_PORT", "587"))
@@ -116,6 +104,11 @@ class Settings(BaseSettings):
         case_sensitive = True
         env_file = ".env"
         env_file_encoding = 'utf-8'
-        extra = 'ignore'  # Ignore extra environment variables
+        extra = 'ignore'
 
+# Create settings instance
 settings = Settings()
+print(f"✅ Settings loaded successfully")
+print(f"🌍 Environment: {settings.ENVIRONMENT}")
+print(f"🚀 Debug mode: {settings.DEBUG}")
+print(f"🔧 Host: {settings.HOST}:{settings.PORT}")

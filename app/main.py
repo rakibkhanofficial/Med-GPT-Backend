@@ -7,7 +7,9 @@ from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 import time
 import logging
+import json  # Add this import at the top with other imports
 from contextlib import asynccontextmanager
+from pydantic import ValidationError
 
 from app.core.config import settings
 from app.core.database import engine, Base
@@ -31,6 +33,9 @@ async def lifespan(app: FastAPI):
     # Startup
     logger.info("Starting MedGPT API server...")
     
+    # Log CORS settings
+    logger.info(f"CORS: Allow all origins (development mode)")
+    
     # Create database tables
     Base.metadata.create_all(bind=engine)
     logger.info("Database tables created/verified")
@@ -51,10 +56,52 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# CORS middleware
+# Custom middleware to ensure CORS headers are added to all responses
+@app.middleware("http")
+async def cors_middleware(request: Request, call_next):
+    # Handle preflight OPTIONS requests
+    if request.method == "OPTIONS":
+        response = JSONResponse(content={"message": "OK"}, status_code=200)
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        response.headers["Access-Control-Allow-Credentials"] = "true"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization, X-Requested-With, Accept, Origin"
+        response.headers["Access-Control-Max-Age"] = "600"
+        response.headers["Access-Control-Expose-Headers"] = "Content-Length, Content-Range"
+        return response
+    
+    # Handle actual requests
+    try:
+        response = await call_next(request)
+    except Exception as e:
+        # Log the error
+        logger.error(f"Unhandled exception: {str(e)}", exc_info=True)
+        
+        # Create error response with CORS headers
+        response = JSONResponse(
+            status_code=500,
+            content={
+                "success": False,
+                "error": {
+                    "code": "INTERNAL_SERVER_ERROR",
+                    "message": "Internal server error occurred"
+                }
+            }
+        )
+    
+    # Add CORS headers to all responses
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Credentials"] = "true"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization, X-Requested-With, Accept, Origin"
+    response.headers["Access-Control-Expose-Headers"] = "Content-Length, Content-Range"
+    
+    return response
+
+# Also add CORSMiddleware for good measure
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[str(origin) for origin in settings.BACKEND_CORS_ORIGINS],
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -66,7 +113,7 @@ async def log_requests(request: Request, call_next):
     start_time = time.time()
     
     # Log request
-    logger.info(f"Request: {request.method} {request.url.path}")
+    logger.info(f"Request: {request.method} {request.url.path} from {request.client.host if request.client else 'unknown'}")
     
     response = await call_next(request)
     
@@ -81,10 +128,10 @@ async def log_requests(request: Request, call_next):
     
     return response
 
-# Exception handlers
+# Exception handlers with CORS headers
 @app.exception_handler(BaseAPIException)
 async def base_api_exception_handler(request: Request, exc: BaseAPIException):
-    return JSONResponse(
+    response = JSONResponse(
         status_code=exc.status_code,
         content={
             "success": False,
@@ -94,10 +141,12 @@ async def base_api_exception_handler(request: Request, exc: BaseAPIException):
             }
         }
     )
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    return response
 
 @app.exception_handler(StarletteHTTPException)
 async def http_exception_handler(request: Request, exc: StarletteHTTPException):
-    return JSONResponse(
+    response = JSONResponse(
         status_code=exc.status_code,
         content={
             "success": False,
@@ -107,20 +156,48 @@ async def http_exception_handler(request: Request, exc: StarletteHTTPException):
             }
         }
     )
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    return response
 
+# Fixed validation exception handler
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
-    return JSONResponse(
+    # Convert validation errors to a serializable format
+    errors = []
+    for error in exc.errors():
+        error_dict = {
+            "loc": error.get("loc", []),
+            "msg": error.get("msg", ""),
+            "type": error.get("type", "")
+        }
+        # Handle any non-serializable values
+        if "ctx" in error:
+            ctx = error["ctx"]
+            # Convert any non-serializable objects in ctx
+            error_dict["ctx"] = {}
+            for key, value in ctx.items():
+                try:
+                    # Test if value is JSON serializable
+                    json.dumps({key: value})
+                    error_dict["ctx"][key] = value
+                except (TypeError, ValueError):
+                    # If not serializable, convert to string
+                    error_dict["ctx"][key] = str(value)
+        errors.append(error_dict)
+    
+    response = JSONResponse(
         status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
         content={
             "success": False,
             "error": {
                 "code": "VAL_001",
                 "message": "Validation error",
-                "details": exc.errors()
+                "details": errors
             }
         }
     )
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    return response
 
 # Health check endpoint
 @app.get("/health")

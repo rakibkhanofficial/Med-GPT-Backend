@@ -68,7 +68,6 @@ services:
       - S3_ACCESS_KEY=minioadmin
       - S3_SECRET_KEY=minioadmin123
       - S3_PUBLIC_URL=http://localhost:9000/medgpt
-      - BACKEND_CORS_ORIGINS=["http://localhost:3000","http://localhost:7000"]
     volumes:
       - ./uploads:/app/uploads
       - ./rag_database:/app/rag_database
@@ -96,7 +95,6 @@ services:
       - POSTGRES_USER=medgpt
       - POSTGRES_PASSWORD=medgpt123
       - POSTGRES_DB=medgpt
-      - BACKEND_CORS_ORIGINS=["http://localhost:3000","http://localhost:7000"]
     volumes:
       - ./uploads:/app/uploads
       - ./rag_database:/app/rag_database
@@ -115,7 +113,6 @@ services:
       - ENVIRONMENT=${ENVIRONMENT:-development}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - BACKEND_CORS_ORIGINS=["http://localhost:3000","http://localhost:7000"]
     volumes:
       - ./logs:/var/log/medgpt
     depends_on:
@@ -134,7 +131,6 @@ services:
       - ENVIRONMENT=${ENVIRONMENT:-development}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - BACKEND_CORS_ORIGINS=["http://localhost:3000","http://localhost:7000"]
     depends_on:
       - redis
       - celery-worker
